@@ -102,6 +102,7 @@ const STR = {
 
 export class WindowControlsDemo extends DemoElement {
   static demo = "wco";
+  static prefix = "wco";
   static defaults = {
     overlay: true,
     height: 38,
@@ -213,7 +214,7 @@ export class WindowControlsDemo extends DemoElement {
           <span class="badge" data-tone="${probe.wco() ? "ok" : "warn"}">${esc(
             probe.wco() ? this.s("supported") : this.s("unsupported")
           )}</span>
-          <div class="log" data-log></div>
+          <div class="log" data-log role="log"></div>
         </div>
       </div>`;
   }

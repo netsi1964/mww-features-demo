@@ -51,10 +51,16 @@ textarea {
   color: var(--accent-ink);
 }
 
-:focus-visible {
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
-  border-radius: 4px;
+}
+
+.chip,
+.btn,
+.doclink,
+.source {
+  min-height: 24px;
 }
 
 .wrap {
@@ -592,10 +598,15 @@ main {
   position: relative;
   z-index: 2;
   flex-shrink: 0;
-  background: var(--bg);
+  background: linear-gradient(
+    90deg,
+    var(--bg) 0,
+    var(--bg) calc(100% - 2.5rem),
+    transparent 100%
+  );
   padding-left: var(--gutter);
-  padding-right: 1rem;
-  margin-right: 0.6rem;
+  padding-right: 2.6rem;
+  margin-right: 0;
   font-family: var(--font-mono);
   font-size: 0.6rem;
   letter-spacing: 0.18em;
@@ -700,7 +711,7 @@ main {
   color: var(--dim);
   padding: 0.42rem 0.8rem;
   border-radius: var(--r-pill);
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   cursor: pointer;
   transition: all var(--dur-1) var(--ease);
 }
@@ -808,7 +819,7 @@ mww-feature-card {
 }
 .source-date {
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.7rem;
   color: var(--faint);
   letter-spacing: 0.04em;
 }
@@ -825,7 +836,7 @@ mww-feature-card {
 }
 .source-tags span {
   font-family: var(--font-mono);
-  font-size: 0.6rem;
+  font-size: 0.64rem;
   letter-spacing: 0.05em;
   padding: 0.15rem 0.4rem;
   border-radius: 4px;
@@ -1040,6 +1051,7 @@ mww-feature-card {
 
 .lab-block {
   margin-top: clamp(1.5rem, 4vw, 2.6rem);
+  scroll-margin-top: calc(var(--header-h) + 1.25rem);
 }
 .lab-head {
   display: flex;
@@ -1061,18 +1073,7 @@ mww-feature-card {
   color: var(--faint);
 }
 
-mww-data-transfer,
-mww-persistent-storage,
-mww-local-speech,
-mww-patching,
-mww-geolocation,
-mww-notification,
-mww-sw-lifecycle,
-mww-manifest,
-mww-ios-statusbar,
-mww-hint-popover,
-mww-attr-css,
-mww-window-controls {
+[data-demo] > * {
   display: block;
   min-width: 0;
 }

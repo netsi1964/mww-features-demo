@@ -3,7 +3,7 @@
    English is the default; the choice is remembered per browser.
    ========================================================================== */
 
-import { store } from "./util.js";
+import { readParam, writeParams } from "./query.js";
 
 export const LANGS = [  { code: "en", label: "EN", name: "English", htmlLang: "en" },
   { code: "da", label: "DA", name: "Dansk", htmlLang: "da" },
@@ -26,17 +26,17 @@ export const UI = {
     "theme.lightOn": "Light theme on",
     "theme.darkOn": "Dark theme on",
 
-    "hero.eyebrow": "Modern Web Weekly · issues #78 → #84",
-    "hero.titleA": "Twelve features",
+    "hero.eyebrow": "Modern Web Weekly · 2024 → 2026",
+    "hero.titleA": "{n} features",
     "hero.titleB": "from the modern web",
     "hero.lede":
-      "The last eight issues of Modern Web Weekly, turned into something you can touch. Pick a feature, read the short version, then move the sliders and watch the browser answer.",
+      "Thirty issues of Modern Web Weekly, turned into something you can touch. Pick a feature, read the short version, then move the sliders and watch the browser answer.",
     "hero.stat1": "features",
     "hero.stat2": "languages",
     "hero.stat3": "dependencies",
     "hero.cta1": "Open the first lab",
     "hero.cta2": "See the sources",
-    "hero.ticker": "All twelve",
+    "hero.ticker": "All {n}",
 
     "toolbar.search": "Search features, APIs or tags…",
     "toolbar.all": "All",
@@ -49,6 +49,7 @@ export const UI = {
     "cat.share": "Sharing",
     "cat.css": "CSS",
     "cat.device": "Device APIs",
+    "cat.ui": "UI & components",
     "cat.pwa": "PWA",
     "cat.stream": "Streaming HTML",
     "cat.platform": "Platform quirks",
@@ -65,10 +66,10 @@ export const UI = {
     "support.safari": "Safari",
     "support.firefox": "Firefox",
     "support.note":
-      "Based on the issues as published. Each demo also checks your own browser.",
+      "Version data from MDN browser-compat-data (8.1.9). Each demo also checks your own browser.",
     "support.yours": "Your browser",
 
-    "sources.kicker": "The eight issues",
+    "sources.kicker": "{n} issues",
     "sources.title": "Every card has a source",
     "sources.lede":
       "Tags show which features each issue contributed. Read the original write-up for the full story, the edge cases and the screenshots.",
@@ -91,6 +92,18 @@ export const UI = {
     "about.c4t": "Four languages, no build",
     "about.c4b":
       "Danish, English, Spanish and Chinese, swapped at runtime with <html lang> kept honest.",
+    "about.c5t": "Agent & model",
+    "about.c5b":
+      "An OpenCode agent on OpenRouter, model deepseek/deepseek-v4.1-flash-1017 ($0.15/M in, $0.60/M out).",
+    "about.c6t": "Cost & time",
+    "about.c6b":
+      "≈ $0.15 in tokens and ≈ 3 hours of model time for 32 features, docs and deploy.",
+    "about.c7t": "Sources",
+    "about.c7b":
+      "30 issues of Modern Web Weekly (2024–2026). Paywalled issues are cited by public title and teaser, plus official docs.",
+    "about.c8t": "Accessibility",
+    "about.c8b":
+      "Contrast-checked text, visible focus rings, 24px minimum targets, live regions and reduced-motion support.",
 
     "detail.back": "All features",
     "detail.lab": "Try it",
@@ -104,7 +117,7 @@ export const UI = {
     "detail.issue": "Issue",
 
     "footer.tagline":
-      "A playground built on the last eight issues of Modern Web Weekly.",
+      "A playground built on Modern Web Weekly, 2024–2026.",
     "footer.built": "Vanilla JS · Container queries · CSS custom properties",
     "footer.frameworks":
       "No frameworks. No build step. Custom elements all the way down.",
@@ -127,17 +140,17 @@ export const UI = {
     "theme.lightOn": "Lyst tema slået til",
     "theme.darkOn": "Mørkt tema slået til",
 
-    "hero.eyebrow": "Modern Web Weekly · udgave #78 → #84",
-    "hero.titleA": "Tolv features",
+    "hero.eyebrow": "Modern Web Weekly · 2024 → 2026",
+    "hero.titleA": "{n} features",
     "hero.titleB": "fra det moderne web",
     "hero.lede":
-      "De sidste otte udgaver af Modern Web Weekly, gjort til noget du kan røre ved. Vælg en feature, læs den korte version, og flyt så på skyderne og se browseren svare.",
+      "Tredive udgaver af Modern Web Weekly, gjort til noget du kan røre ved. Vælg en feature, læs den korte version, og flyt så på skyderne og se browseren svare.",
     "hero.stat1": "features",
     "hero.stat2": "sprog",
     "hero.stat3": "afhængigheder",
     "hero.cta1": "Åbn det første lab",
     "hero.cta2": "Se kilderne",
-    "hero.ticker": "Alle tolv",
+    "hero.ticker": "Alle {n}",
 
     "toolbar.search": "Søg i features, API'er eller tags…",
     "toolbar.all": "Alle",
@@ -150,6 +163,7 @@ export const UI = {
     "cat.share": "Deling",
     "cat.css": "CSS",
     "cat.device": "Enheds-API'er",
+    "cat.ui": "UI & komponenter",
     "cat.pwa": "PWA",
     "cat.stream": "Streaming HTML",
     "cat.platform": "Platformsfinter",
@@ -166,10 +180,10 @@ export const UI = {
     "support.safari": "Safari",
     "support.firefox": "Firefox",
     "support.note":
-      "Baseret på udgaverne som udgivet. Hver demo tjekker også din egen browser.",
+      "Versionsdata fra MDN browser-compat-data (8.1.9). Hver demo tjekker også din egen browser.",
     "support.yours": "Din browser",
 
-    "sources.kicker": "De otte udgaver",
+    "sources.kicker": "{n} udgaver",
     "sources.title": "Hvert kort har en kilde",
     "sources.lede":
       "Tags viser, hvilke features hver udgave har bidraget med. Læs det originale opslag for hele historien, kantcases og skærmbillederne.",
@@ -192,6 +206,18 @@ export const UI = {
     "about.c4t": "Fire sprog, intet build",
     "about.c4b":
       "Dansk, engelsk, spansk og kinesisk, skiftet ved kørsel — med <html lang> holdt ærlig.",
+    "about.c5t": "Agent og model",
+    "about.c5b":
+      "En OpenCode-agent på OpenRouter, model deepseek/deepseek-v4.1-flash-1017 (0,15 $/M ind, 0,60 $/M ud).",
+    "about.c6t": "Pris og tid",
+    "about.c6b":
+      "Ca. 0,15 $ i tokens og ca. 3 timers modeltid til 32 features, dokumentation og deploy.",
+    "about.c7t": "Kilder",
+    "about.c7b":
+      "30 udgaver af Modern Web Weekly (2024–2026). Paywallede udgaver citeres med offentlig titel og teaser plus officiel dokumentation.",
+    "about.c8t": "Tilgængelighed",
+    "about.c8b":
+      "Kontrasttjekket tekst, synlig fokusring, min. 24 px mål, live-regioner og respekt for reduced motion.",
 
     "detail.back": "Alle features",
     "detail.lab": "Prøv det",
@@ -205,7 +231,7 @@ export const UI = {
     "detail.issue": "Udgave",
 
     "footer.tagline":
-      "En legeplads bygget på de sidste otte udgaver af Modern Web Weekly.",
+      "En legeplads bygget på Modern Web Weekly, 2024–2026.",
     "footer.built": "Vanilla JS · Container queries · CSS-variabler",
     "footer.frameworks":
       "Ingen frameworks. Intet build. Custom elements hele vejen ned.",
@@ -228,17 +254,17 @@ export const UI = {
     "theme.lightOn": "Tema claro activado",
     "theme.darkOn": "Tema oscuro activado",
 
-    "hero.eyebrow": "Modern Web Weekly · ediciones #78 → #84",
-    "hero.titleA": "Doce funciones",
+    "hero.eyebrow": "Modern Web Weekly · 2024 → 2026",
+    "hero.titleA": "{n} funciones",
     "hero.titleB": "de la web moderna",
     "hero.lede":
-      "Las últimas ocho ediciones de Modern Web Weekly, convertidas en algo que puedes tocar. Elige una función, lee la versión corta y mueve los controles para ver cómo responde el navegador.",
+      "Treinta ediciones de Modern Web Weekly, convertidas en algo que puedes tocar. Elige una función, lee la versión corta y mueve los controles para ver cómo responde el navegador.",
     "hero.stat1": "funciones",
     "hero.stat2": "idiomas",
     "hero.stat3": "dependencias",
     "hero.cta1": "Abrir el primer laboratorio",
     "hero.cta2": "Ver las fuentes",
-    "hero.ticker": "Las doce",
+    "hero.ticker": "Las {n}",
 
     "toolbar.search": "Busca funciones, API o etiquetas…",
     "toolbar.all": "Todas",
@@ -251,6 +277,7 @@ export const UI = {
     "cat.share": "Compartir",
     "cat.css": "CSS",
     "cat.device": "API de dispositivo",
+    "cat.ui": "UI y componentes",
     "cat.pwa": "PWA",
     "cat.stream": "HTML en streaming",
     "cat.platform": "Rarezas de plataforma",
@@ -267,10 +294,10 @@ export const UI = {
     "support.safari": "Safari",
     "support.firefox": "Firefox",
     "support.note":
-      "Según las ediciones publicadas. Cada demo también comprueba tu navegador.",
+      "Datos de versión de MDN browser-compat-data (8.1.9). Cada demo también comprueba tu navegador.",
     "support.yours": "Tu navegador",
 
-    "sources.kicker": "Las ocho ediciones",
+    "sources.kicker": "{n} ediciones",
     "sources.title": "Cada tarjeta tiene una fuente",
     "sources.lede":
       "Las etiquetas muestran qué funciones aportó cada edición. Lee el artículo original para la historia completa, los casos límite y las capturas.",
@@ -293,6 +320,18 @@ export const UI = {
     "about.c4t": "Cuatro idiomas, sin build",
     "about.c4b":
       "Danés, inglés, español y chino, intercambiados en tiempo de ejecución con <html lang> siempre correcto.",
+    "about.c5t": "Agente y modelo",
+    "about.c5b":
+      "Un agente de OpenCode sobre OpenRouter, modelo deepseek/deepseek-v4.1-flash-1017 (0,15 $/M entrada, 0,60 $/M salida).",
+    "about.c6t": "Coste y tiempo",
+    "about.c6b":
+      "≈ 0,15 $ en tokens y ≈ 3 horas de modelo para 32 funciones, documentación y despliegue.",
+    "about.c7t": "Fuentes",
+    "about.c7b":
+      "30 ediciones de Modern Web Weekly (2024–2026). Las de pago se citan por título y teaser públicos, más documentación oficial.",
+    "about.c8t": "Accesibilidad",
+    "about.c8b":
+      "Texto con contraste comprobado, foco visible, objetivos de 24 px, regiones en vivo y respeto por reduced motion.",
 
     "detail.back": "Todas las funciones",
     "detail.lab": "Pruébalo",
@@ -306,7 +345,7 @@ export const UI = {
     "detail.issue": "Edición",
 
     "footer.tagline":
-      "Un patio de juegos construido sobre las últimas ocho ediciones de Modern Web Weekly.",
+      "Un patio de juegos construido sobre Modern Web Weekly, 2024–2026.",
     "footer.built": "JS vanilla · Container queries · Variables CSS",
     "footer.frameworks":
       "Sin frameworks. Sin build. Custom elements hasta el fondo.",
@@ -329,17 +368,17 @@ export const UI = {
     "theme.lightOn": "已切换到浅色主题",
     "theme.darkOn": "已切换到深色主题",
 
-    "hero.eyebrow": "Modern Web Weekly · 第 78 → 84 期",
-    "hero.titleA": "十二项特性",
+    "hero.eyebrow": "Modern Web Weekly · 2024 → 2026",
+    "hero.titleA": "{n} 项特性",
     "hero.titleB": "来自现代 Web",
     "hero.lede":
-      "把 Modern Web Weekly 最近八期的内容做成可以上手玩的东西。选一项特性，读一段简述，然后拖动控件，看浏览器即时反应。",
+      "把 Modern Web Weekly 三十期的内容做成可以上手玩的东西。选一项特性，读一段简述，然后拖动控件，看浏览器即时反应。",
     "hero.stat1": "特性",
     "hero.stat2": "语言",
     "hero.stat3": "依赖",
     "hero.cta1": "打开第一个实验",
     "hero.cta2": "查看来源",
-    "hero.ticker": "全部十二项",
+    "hero.ticker": "全部 {n}",
 
     "toolbar.search": "搜索特性、API 或标签…",
     "toolbar.all": "全部",
@@ -352,6 +391,7 @@ export const UI = {
     "cat.share": "共享",
     "cat.css": "CSS",
     "cat.device": "设备 API",
+    "cat.ui": "界面与组件",
     "cat.pwa": "PWA",
     "cat.stream": "流式 HTML",
     "cat.platform": "平台差异",
@@ -367,10 +407,10 @@ export const UI = {
     "support.chrome": "Chrome",
     "support.safari": "Safari",
     "support.firefox": "Firefox",
-    "support.note": "依据各期发布时的信息。每个演示还会检测你自己的浏览器。",
+    "support.note": "版本数据来自 MDN browser-compat-data（8.1.9）。每个演示还会检测你自己的浏览器。",
     "support.yours": "你的浏览器",
 
-    "sources.kicker": "八期通讯",
+    "sources.kicker": "{n} 期",
     "sources.title": "每张卡片都有出处",
     "sources.lede":
       "标签标出每期贡献了哪些特性。想看完整故事、边界情况和截图，请读原文。",
@@ -392,6 +432,18 @@ export const UI = {
     "about.c4t": "四种语言，零构建",
     "about.c4b":
       "丹麦语、英语、西班牙语和中文，运行时切换，<html lang> 始终准确。",
+    "about.c5t": "代理与模型",
+    "about.c5b":
+      "OpenCode 代理，经 OpenRouter 调用 deepseek/deepseek-v4.1-flash-1017（输入 $0.15/M，输出 $0.60/M）。",
+    "about.c6t": "成本与时间",
+    "about.c6b":
+      "约 $0.15 的 token 成本，约 3 小时模型时间，覆盖 32 项特性、文档和部署。",
+    "about.c7t": "来源",
+    "about.c7b":
+      "Modern Web Weekly 的 30 期（2024–2026）。付费期只引用公开标题和摘要，并链接官方文档。",
+    "about.c8t": "无障碍",
+    "about.c8b":
+      "对比度已核对、焦点可见、最小 24px 点击区域、实时区域，并尊重 reduced motion。",
 
     "detail.back": "全部特性",
     "detail.lab": "动手试试",
@@ -404,7 +456,7 @@ export const UI = {
     "detail.next": "下一项",
     "detail.issue": "期号",
 
-    "footer.tagline": "一个基于 Modern Web Weekly 最近八期搭建的试验场。",
+    "footer.tagline": "一个基于 Modern Web Weekly 2024–2026 搭建的试验场。",
     "footer.built": "原生 JS · 容器查询 · CSS 变量",
     "footer.frameworks": "没有框架，没有构建，一路都是自定义元素。",
 
@@ -413,7 +465,6 @@ export const UI = {
   },
 };
 
-const STORAGE_KEY = "mww.featurelab.lang";
 let current = "en";
 
 export function getLang() {
@@ -424,20 +475,19 @@ export function htmlLang(code = current) {
   return LANGS.find((l) => l.code === code)?.htmlLang || "en";
 }
 
-export function setLang(code, { silent = false } = {}) {
-  if (!UI[code] || code === current) {
-    if (!UI[code]) return;
-  }
+export function setLang(code, { silent = false, syncUrl = true } = {}) {
+  if (!UI[code]) return;
+  const changed = code !== current;
   current = code;
   document.documentElement.lang = htmlLang(code);
-  store.set(STORAGE_KEY, code);
-  if (!silent) {
+  if (syncUrl) writeParams({ lang: code === "en" ? null : code }, { immediate: true });
+  if (!silent && changed) {
     document.dispatchEvent(new CustomEvent("langchange", { detail: { lang: code } }));
   }
 }
 
 export function initLang() {
-  const saved = store.get(STORAGE_KEY);
+  const saved = readParam("lang");
   current = UI[saved] ? saved : "en";
   document.documentElement.lang = htmlLang(current);
   return current;

@@ -51,6 +51,17 @@ export const debounce = (fn, wait = 160) => {
 
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+const LOCALES = { en: "en-GB", da: "da-DK", es: "es-ES", ch: "zh-CN" };
+
+export function formatDate(iso, lang = "en", { year = false } = {}) {
+  if (!iso) return "";
+  return new Date(`${iso}T12:00:00`).toLocaleDateString(LOCALES[lang] || "en-GB", {
+    day: "numeric",
+    month: "short",
+    ...(year ? { year: "numeric" } : {}),
+  });
+}
+
 export const reducedMotion = () =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -159,6 +170,32 @@ export const probe = {
   },
   attr: () => CSS.supports("width", "attr(data-x type(<length>), 10px)"),
   notification: () => "Notification" in window,
+  badging: () => typeof navigator.setAppBadge === "function",
+  fileSystem: () => typeof window.showOpenFilePicker === "function",
+  documentPip: () => "documentPictureInPicture" in window,
+  baseSelect: () => CSS.supports("appearance", "base-select"),
+  cssIf: () => {
+    try {
+      return CSS.supports("background", "if(style(--x > 0): red; else: blue)");
+    } catch {
+      return false;
+    }
+  },
+  cssFunction: () => {
+    try {
+      return CSS.supports("border-radius", "--round(10)");
+    } catch {
+      return false;
+    }
+  },
+  cssProgress: () => {
+    try {
+      return CSS.supports("width", "calc(progress(50, 0, 100) * 100%)");
+    } catch {
+      return false;
+    }
+  },
+  subtleCrypto: () => Boolean(globalThis.crypto?.subtle),
   sw: () => "serviceWorker" in navigator,
   streamHTML: () => typeof document.body?.streamAppendHTMLUnsafe === "function",
   patching: () => {

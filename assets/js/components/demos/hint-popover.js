@@ -158,6 +158,7 @@ const STR = {
 
 export class HintPopoverDemo extends DemoElement {
   static demo = "hintPopover";
+  static prefix = "hp";
   static defaults = { mode: "hint", nested: true };
   static strings = STR;
 
@@ -229,7 +230,7 @@ export class HintPopoverDemo extends DemoElement {
           <div class="mono-label" style="margin-bottom:.25rem">${esc(this.s("stack"))}</div>
           <div class="hp-stack" data-stack><span class="empty-note">${esc(this.s("empty"))}</span></div>
         </div>
-        <div class="log" data-log></div>
+        <div class="log" data-log role="log"></div>
       </div>
 
       <div class="hp-pop" id="hp-dialog" popover="auto" data-pop="dialog">

@@ -146,6 +146,7 @@ const SAMPLE = {
 
 export class LocalSpeechDemo extends DemoElement {
   static demo = "localSpeech";
+  static prefix = "sr";
   static defaults = {
     quality: "dictation",
     lang: "en-US",
@@ -239,7 +240,7 @@ export class LocalSpeechDemo extends DemoElement {
         <div class="mono-label" style="margin-bottom:.3rem">${esc(this.s("transcript"))}</div>
         <div class="sr-transcript" data-transcript data-empty="true">${esc(this.s("placeholder"))}</div>
       </div>
-      <div class="log" data-log></div>`;
+      <div class="log" data-log role="log"></div>`;
   }
 
   afterRender() {

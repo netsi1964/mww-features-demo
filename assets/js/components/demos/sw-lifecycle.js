@@ -179,6 +179,7 @@ const STR = {
 
 export class SwLifecycleDemo extends DemoElement {
   static demo = "swLifecycle";
+  static prefix = "sw";
   static defaults = {
     versioned: true,
     cacheVersioned: false,
@@ -272,7 +273,7 @@ export class SwLifecycleDemo extends DemoElement {
         <button class="btn ghost tiny" type="button" data-action="navigate">${esc(this.s("navigate"))}</button>
         <button class="btn ghost tiny" type="button" data-action="restart">${esc(this.s("restart"))}</button>
       </div>
-      <div class="log" data-log></div>`;
+      <div class="log" data-log role="log"></div>`;
   }
 
   afterRender() {

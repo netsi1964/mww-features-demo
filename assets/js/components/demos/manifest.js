@@ -214,6 +214,7 @@ const OVERRIDES = ["window-controls-overlay", "tabbed", "standalone", "fullscree
 
 export class ManifestDemo extends DemoElement {
   static demo = "manifest";
+  static prefix = "mf";
   static codeLang = "json";
   static defaults = {
     name: "Acme Reports",

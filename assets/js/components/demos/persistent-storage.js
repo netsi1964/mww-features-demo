@@ -113,6 +113,7 @@ const SIM = { usage: 48 * 1024 * 1024, quota: 2 * 1024 * 1024 * 1024 };
 
 export class PersistentStorageDemo extends DemoElement {
   static demo = "persistentStorage";
+  static prefix = "ps";
   static defaults = { chunk: 2, itp: true };
   static strings = STR;
 
@@ -173,7 +174,7 @@ export class PersistentStorageDemo extends DemoElement {
         <button class="btn ghost tiny" type="button" data-action="clear">${esc(this.s("clear"))}</button>
         <button class="btn ghost tiny" type="button" data-action="refresh">${esc(this.s("refresh"))}</button>
       </div>
-      <div class="log" data-log></div>`;
+      <div class="log" data-log role="log"></div>`;
   }
 
   afterRender() {

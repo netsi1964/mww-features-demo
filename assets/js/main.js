@@ -3,10 +3,11 @@
    Hash routing, rendering, i18n wiring. No framework, no build.
    ========================================================================== */
 
-import { initLang, getLang, t, translateStatic, LANGS } from "./i18n.js";
+import { initLang, getLang, setLang, t, translateStatic } from "./i18n.js";
 import { applyTheme, readTheme } from "./theme.js";
 import { FEATURES, ISSUES, CATEGORIES, featureById, textFor, featuresByIssue } from "./data.js";
-import { esc, debounce, probe } from "./util.js";
+import { esc, debounce, formatDate } from "./util.js";
+import { onUrlChange, readParam, writeParams } from "./query.js";
 import { DEMO_TAGS } from "./components/index.js";
 
 initLang();
@@ -15,18 +16,18 @@ translateStatic();
 
 const main = document.getElementById("main");
 const ORDER = FEATURES.map((f) => f.id);
-const LOCALES = { en: "en-GB", da: "da-DK", es: "es-ES", ch: "zh-CN" };
-const state = { filter: "all", query: "" };
+const initialCat = readParam("cat");
+const state = {
+  filter: CATEGORIES.includes(initialCat) ? initialCat : "all",
+  query: readParam("q") || "",
+};
 
 /* ---------- small helpers ------------------------------------------------ */
 
 const catLabel = (cat) => t(`cat.${cat}`);
 
-const fmtDate = (iso) =>
-  new Date(`${iso}T12:00:00`).toLocaleDateString(LOCALES[getLang()] || "en-GB", {
-    day: "numeric",
-    month: "short",
-  });
+const fmtDate = (iso) => formatDate(iso, getLang());
+const fmtDateLong = (iso) => formatDate(iso, getLang(), { year: true });
 
 /** Turn `code spans` into <code> and escape everything else. */
 function inlineCode(str) {
@@ -49,7 +50,10 @@ const searchIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" s
 
 function parseRoute() {
   const hash = location.hash.replace(/^#\/?/, "");
-  if (hash.startsWith("f/")) return { view: "detail", id: decodeURIComponent(hash.slice(2)) };
+  if (hash.startsWith("f/")) {
+    const [id, focus = ""] = hash.slice(2).split("/");
+    return { view: "detail", id: decodeURIComponent(id || ""), focus };
+  }
   if (hash === "sources") return { view: "home", anchor: "sources" };
   if (hash === "about") return { view: "home", anchor: "about" };
   return { view: "home" };
@@ -73,7 +77,7 @@ function render() {
       location.replace("#/");
       return;
     }
-    renderDetail(feature);
+    renderDetail(feature, route.focus);
   } else {
     renderHome(route);
   }
@@ -93,10 +97,10 @@ function renderHome(route) {
     <section class="hero">
       <div>
         <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>${esc(t("hero.eyebrow"))}</p>
-        <h1 class="display">${esc(t("hero.titleA"))}<br><span class="glow">${esc(t("hero.titleB"))}</span></h1>
+        <h1 class="display">${esc(t("hero.titleA", { n: FEATURES.length }))}<br><span class="glow">${esc(t("hero.titleB"))}</span></h1>
         <p class="lede">${esc(t("hero.lede"))}</p>
         <div class="stats">
-          <div class="stat"><strong>12</strong><span>${esc(t("hero.stat1"))}</span></div>
+          <div class="stat"><strong>${FEATURES.length}</strong><span>${esc(t("hero.stat1"))}</span></div>
           <div class="stat"><strong>4</strong><span>${esc(t("hero.stat2"))}</span></div>
           <div class="stat"><strong>0</strong><span>${esc(t("hero.stat3"))}</span></div>
         </div>
@@ -123,7 +127,7 @@ function renderHome(route) {
     </section>
 
     <div class="ticker" aria-hidden="true">
-      <span class="ticker-label">${esc(t("hero.ticker"))}</span>
+      <span class="ticker-label">${esc(t("hero.ticker", { n: FEATURES.length }))}</span>
       <div class="ticker-track">${tickerItems}${tickerItems}</div>
     </div>
 
@@ -150,15 +154,15 @@ function renderHome(route) {
 
     <section class="block" id="sources">
       <div class="block-head">
-        <p class="kicker">${esc(t("sources.kicker"))}</p>
+        <p class="kicker">${esc(t("sources.kicker", { n: ISSUES.length }))}</p>
         <h2>${esc(t("sources.title"))}</h2>
         <p class="lede">${esc(t("sources.lede"))}</p>
       </div>
       <div class="sources">
         ${ISSUES.map((issue) => {
-          const related = featuresByIssue(issue.n);
+          const related = featuresByIssue(issue.id);
           return `<a class="source" href="${issue.url}" target="_blank" rel="noopener">
-            <span class="source-date">${issue.n ? `#${issue.n}` : ""}<br>${esc(fmtDate(issue.date))}</span>
+            <span class="source-date">${esc(fmtDateLong(issue.date))}</span>
             <span class="source-title">${esc(issue.title)}</span>
             <span class="source-tags">${related
               .map((f) => `<span>${esc(f.tags[0])}</span>`)
@@ -175,7 +179,7 @@ function renderHome(route) {
         <p class="lede">${esc(t("about.lede"))}</p>
       </div>
       <div class="about-grid">
-        ${[1, 2, 3, 4]
+        ${[1, 2, 3, 4, 5, 6, 7, 8]
           .map(
             (i) => `<article class="about-card">
               <h3>${esc(t(`about.c${i}t`))}</h3>
@@ -256,6 +260,7 @@ function bindToolbar() {
       "input",
       debounce(() => {
         state.query = input.value;
+        writeParams({ q: input.value.trim() || null });
         renderGrid();
       }, 120)
     );
@@ -264,6 +269,7 @@ function bindToolbar() {
   document.querySelectorAll(".chip").forEach((chip) => {
     chip.addEventListener("click", () => {
       state.filter = chip.dataset.cat;
+      writeParams({ cat: state.filter === "all" ? null : state.filter }, { immediate: true });
       renderGrid();
     });
   });
@@ -272,20 +278,21 @@ function bindToolbar() {
     state.filter = "all";
     state.query = "";
     if (input) input.value = "";
+    writeParams({ q: null, cat: null }, { immediate: true });
     renderGrid();
   });
 }
 
 /* ---------- detail ------------------------------------------------------- */
 
-function renderDetail(feature) {
+function renderDetail(feature, focus = "") {
   const copy = textFor(feature, getLang());
   const index = ORDER.indexOf(feature.id);
   const prev = FEATURES[(index - 1 + FEATURES.length) % FEATURES.length];
   const next = FEATURES[(index + 1) % FEATURES.length];
-  const issue = ISSUES.find((i) => i.n === feature.issue);
-  const more = feature.moreIssues?.length
-    ? ` +${feature.moreIssues.map((n) => `#${n}`).join(" ")}`
+  const issue = ISSUES.find((i) => i.id === feature.issueId);
+  const more = feature.moreIssueIds?.length
+    ? feature.moreIssueIds.map((id) => formatDate(id, getLang())).join(" · ")
     : "";
 
   document.title = `${copy.title} — Feature Lab`;
@@ -297,7 +304,7 @@ function renderDetail(feature) {
       <div>
         <div class="detail-kicker">
           <span class="pill accent">${esc(catLabel(feature.cat))}</span>
-          <span class="pill">${esc(t("detail.issue"))} #${feature.issue}${more}</span>
+          <span class="pill">${esc(issue ? fmtDateLong(issue.date) : "")}${more ? ` · ${esc(more)}` : ""}</span>
           ${feature.tags.map((tag) => `<span class="pill">${esc(tag)}</span>`).join("")}
         </div>
         <h1 class="detail-title">${esc(copy.title)}</h1>
@@ -359,7 +366,8 @@ function renderDetail(feature) {
   const supportHost = main.querySelector("[data-support]");
   if (supportHost) {
     const badge = document.createElement("mww-support");
-    badge.support = feature.support;
+    badge.feature = feature;
+    badge.detailed = true;
     supportHost.append(badge);
   }
 
@@ -371,7 +379,13 @@ function renderDetail(feature) {
     host.append(demo);
   }
 
-  window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
+  if (focus === "lab") {
+    requestAnimationFrame(() => {
+      document.querySelector(".lab-block")?.scrollIntoView({ block: "start", behavior: "smooth" });
+    });
+  } else {
+    window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
+  }
 }
 
 /* ---------- chrome ------------------------------------------------------- */
@@ -413,6 +427,28 @@ document.addEventListener("langchange", () => {
   render();
 });
 
+function syncFromUrl() {
+  const lang = readParam("lang") || "en";
+  if (lang !== getLang()) {
+    setLang(lang, { silent: true, syncUrl: false });
+    translateStatic();
+    render();
+    return;
+  }
+  const cat = readParam("cat");
+  const q = readParam("q") || "";
+  const filter = CATEGORIES.includes(cat) ? cat : "all";
+  if (filter !== state.filter || q !== state.query) {
+    state.filter = filter;
+    state.query = q;
+    const input = document.getElementById("search");
+    if (input) input.value = q;
+    if (document.getElementById("grid")) renderGrid();
+    else render();
+  }
+}
+
+onUrlChange(syncFromUrl);
 window.addEventListener("hashchange", render);
 
 render();

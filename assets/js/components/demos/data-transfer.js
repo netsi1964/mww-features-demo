@@ -149,6 +149,7 @@ const AMOUNTS = [4800, 1200, 2350, 640];
 
 export class DataTransferDemo extends DemoElement {
   static demo = "dataTransfer";
+  static prefix = "dt";
   static codeLang = "js";
   static defaults = {
     html: true,
@@ -282,7 +283,7 @@ export class DataTransferDemo extends DemoElement {
         </div>
       </div>
     </div>
-    <div class="log" data-log></div>`;
+    <div class="log" data-log role="log"></div>`;
   }
 
   afterRender() {

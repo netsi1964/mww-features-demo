@@ -113,6 +113,7 @@ const BARS = [
 
 export class AttrCssDemo extends DemoElement {
   static demo = "attrCss";
+  static prefix = "at";
   static codeLang = "css";
   static defaults = { size: 132, hue: 92, angle: -6, typed: true, breakAttr: false };
   static strings = STR;

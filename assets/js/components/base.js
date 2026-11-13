@@ -8,6 +8,7 @@
 
 import { esc, highlight, copyText, clamp } from "../util.js";
 import { t as tGlobal } from "../i18n.js";
+import { clearPrefix, onUrlChange, readPrefixed, writeParams } from "../query.js";
 
 let SHARED_CSS = "";
 
@@ -65,6 +66,7 @@ export class DemoElement extends HTMLElement {
   static css = "";
   static codeLang = "js";
   static demo = "";
+  static prefix = "";
 
   constructor() {
     super();
@@ -80,6 +82,11 @@ export class DemoElement extends HTMLElement {
   connectedCallback() {
     if (this._ready) return;
     this._ready = true;
+    this.initState();
+    this._offUrl = onUrlChange(() => {
+      this.initState();
+      this.rerender();
+    });
     if (SHARED_CSS) this.render();
     else
       sharedStyles.then(
@@ -89,6 +96,7 @@ export class DemoElement extends HTMLElement {
   }
 
   disconnectedCallback() {
+    this._offUrl?.();
     this._timers.forEach((t) => clearTimeout(t));
     this._timers.clear();
     this._cleanups.forEach((fn) => {
@@ -111,6 +119,47 @@ export class DemoElement extends HTMLElement {
 
   get state() {
     return this._state;
+  }
+
+  get stateKey() {
+    return this.constructor.prefix || this.constructor.demo || "demo";
+  }
+
+  /** Defaults, overlaid with whatever the query string says. */
+  initState() {
+    const defaults = this.constructor.defaults;
+    const next = { ...defaults };
+    for (const [key, raw] of Object.entries(readPrefixed(this.stateKey))) {
+      if (!(key in defaults)) continue;
+      const def = defaults[key];
+      if (typeof def === "boolean") next[key] = raw === "1" || raw === "true";
+      else if (typeof def === "number") {
+        const n = Number(raw);
+        if (Number.isFinite(n)) next[key] = clamp(n, -1e6, 1e6);
+      } else next[key] = raw;
+    }
+    this._state = next;
+  }
+
+  persist(key, value) {
+    const def = this.constructor.defaults[key];
+    const param = `${this.stateKey}.${key}`;
+    const serialized = typeof value === "boolean" ? (value ? "1" : "0") : value;
+    writeParams({ [param]: value === def ? null : serialized });
+  }
+
+  rerender() {
+    this.destroy?.();
+    this.clearTimers();
+    this._cleanups.forEach((fn) => {
+      try {
+        fn();
+      } catch {
+        /* noop */
+      }
+    });
+    this._cleanups = [];
+    this.render();
   }
 
   get demoId() {
@@ -179,14 +228,14 @@ export class DemoElement extends HTMLElement {
             <button class="linkbtn" type="button" data-action="reset">${esc(this.s("reset"))}</button>
           </div>
           <div class="fields">${this.controls()}</div>
-          ${this.note() ? `<p class="note">${this.note()}</p>` : ""}
+          ${this.note() ? `<p class="note">${esc(this.note())}</p>` : ""}
         </div>
       </aside>
       <div class="lab-main">
         <div class="stage">
           <div class="stage-head">
             <span class="stage-title">${esc(this.stageTitle())}</span>
-            <span class="status" data-status>—</span>
+            <span class="status" data-status role="status" aria-live="polite">—</span>
           </div>
           <div class="stage-body">${this.stage()}</div>
         </div>
@@ -305,10 +354,9 @@ export class DemoElement extends HTMLElement {
     });
 
     this.$('[data-action="reset"]')?.addEventListener("click", () => {
+      clearPrefix(this.stateKey);
       this._state = { ...this.constructor.defaults };
-      this.clearTimers();
-      this.destroy?.();
-      this.render();
+      this.rerender();
     });
 
     this.$('[data-action="copy"]')?.addEventListener("click", async () => {
@@ -343,6 +391,7 @@ export class DemoElement extends HTMLElement {
   set(key, value) {
     if (this.state[key] === value) return;
     this._state[key] = value;
+    this.persist(key, value);
     const node = this.$(`[data-bind="${key}"]`);
     if (node) this.syncControl(node);
     this.$$(`[data-out="${key}"]`).forEach((out) => {

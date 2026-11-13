@@ -143,6 +143,7 @@ const PATH = [
 
 export class GeolocationDemo extends DemoElement {
   static demo = "geolocation";
+  static prefix = "geo";
   static defaults = {
     watch: true,
     accuracy: "precise",
@@ -254,7 +255,7 @@ export class GeolocationDemo extends DemoElement {
         <dt>isValid</dt><dd data-isvalid>—</dd>
         <dt>invalidReason</dt><dd data-reason>—</dd>
       </dl>
-      <div class="log" data-log></div>`;
+      <div class="log" data-log role="log"></div>`;
   }
 
   afterRender() {

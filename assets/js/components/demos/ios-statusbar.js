@@ -120,6 +120,7 @@ const COLORS = [
 
 export class IosStatusBarDemo extends DemoElement {
   static demo = "iosStatusBar";
+  static prefix = "ios";
   static defaults = {
     height: 0,
     width: 100,

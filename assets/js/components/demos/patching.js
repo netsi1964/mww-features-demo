@@ -112,6 +112,7 @@ const SLOTS = {
 
 export class PatchingDemo extends DemoElement {
   static demo = "patching";
+  static prefix = "dp";
   static defaults = { order: "content-first", speed: 620, skeleton: true };
   static strings = STR;
 
@@ -189,7 +190,7 @@ export class PatchingDemo extends DemoElement {
         <span class="spacer"></span>
         <span class="badge" data-tone="${probe.patching() ? "ok" : "warn"}">${esc(probe.patching() ? this.s("supported") : this.s("unsupported"))}</span>
       </div>
-      <div class="log" data-log></div>`;
+      <div class="log" data-log role="log"></div>`;
   }
 
   afterRender() {

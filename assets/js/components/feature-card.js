@@ -3,8 +3,8 @@
    Container queries inside the card, so it adapts to its own width.
    ========================================================================== */
 
-import { esc } from "../util.js";
-import { textFor } from "../data.js";
+import { esc, formatDate } from "../util.js";
+import { ISSUES, textFor } from "../data.js";
 import { getLang, t } from "../i18n.js";
 
 const GLYPHS = {
@@ -61,7 +61,16 @@ const CSS = `
     box-shadow: 0 26px 50px -34px rgba(10, 12, 14, .5), 0 0 0 1px color-mix(in oklab, var(--accent) 8%, transparent);
   }
   .card:hover::before { opacity: 1; }
-  .card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .card-link {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+  }
+  .card-link:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+  }
 
   .top { display: flex; align-items: center; gap: .5rem; }
   .glyph {
@@ -121,14 +130,30 @@ const CSS = `
   }
   .tags { display: flex; flex-wrap: wrap; gap: .22rem; margin-top: .1rem; }
   .tag {
+    position: relative;
+    z-index: 2;
+    text-decoration: none;
     font-family: var(--font-mono);
-    font-size: .52rem;
+    font-size: .58rem;
     letter-spacing: .04em;
-    padding: .12rem .34rem;
+    padding: .14rem .38rem;
     border-radius: 4px;
     color: var(--dim);
     background: color-mix(in oklab, var(--text) 6%, transparent);
     border: 1px solid color-mix(in oklab, var(--text) 5%, transparent);
+    transition: color var(--dur-1) var(--ease), border-color var(--dur-1) var(--ease),
+      background var(--dur-1) var(--ease);
+  }
+  .tag:hover,
+  .tag:focus-visible {
+    color: var(--accent);
+    border-color: color-mix(in oklab, var(--accent) 40%, transparent);
+    background: color-mix(in oklab, var(--accent) 10%, transparent);
+    outline: none;
+  }
+  .tag:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
   }
   .foot {
     margin-top: auto;
@@ -140,6 +165,9 @@ const CSS = `
     border-top: 1px solid var(--line-soft);
   }
   .open {
+    position: relative;
+    z-index: 2;
+    text-decoration: none;
     display: inline-flex;
     align-items: center;
     gap: .25rem;
@@ -203,31 +231,41 @@ export class FeatureCard extends HTMLElement {
     if (!f) return;
     const lang = getLang();
     const copy = textFor(f, lang);
-    const bullets = [f.issue, ...(f.moreIssues || [])];
-    const issues = bullets.map((n) => `#${n}`).join(" ");
+    const issue = ISSUES.find((i) => i.id === f.issueId);
+    const issues = issue ? formatDate(issue.date, lang) : "";
     const num = String((this._index ?? 0) + 1).padStart(2, "0");
 
     this.shadowRoot.innerHTML = `<style>${CSS}</style>
-      <a class="card" href="#/f/${f.id}">
+      <article class="card">
+        <a class="card-link" href="#/f/${f.id}" aria-label="${esc(copy.title)} — ${esc(t("card.open"))}"></a>
         <div class="top">
           <span class="glyph" aria-hidden="true">${GLYPHS[f.cat] || GLYPHS.css}</span>
           <span class="num">${num}</span>
-          <span class="issue" title="${esc(t("card.issue"))}">${issues}</span>
+          <span class="issue" title="${esc(t("card.issue"))}">${esc(issues)}</span>
         </div>
         <h3 class="title">${esc(copy.title)}</h3>
         <p class="tagline">${esc(copy.tagline)}</p>
         <p class="summary">${esc(copy.summary)}</p>
-        <div class="tags">${f.tags.map((tag) => `<span class="tag">${esc(tag)}</span>`).join("")}</div>
+        <div class="tags">${f.tags
+          .map(
+            (tag) =>
+              `<a class="tag" href="#/f/${f.id}/lab" title="${esc(copy.title)} · ${esc(tag)}">${esc(tag)}</a>`
+          )
+          .join("")}</div>
         <div class="foot">
-          <mww-support></mww-support>
-          <span class="open">${esc(t("card.open"))}
+          <span data-support-slot></span>
+          <a class="open" href="#/f/${f.id}/lab">${esc(t("card.open"))}
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h13m0 0-5-5m5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </span>
+          </a>
         </div>
-      </a>`;
+      </article>`;
 
-    const support = this.shadowRoot.querySelector("mww-support");
-    if (support) support.support = f.support;
+    const slot = this.shadowRoot.querySelector("[data-support-slot]");
+    if (slot) {
+      const support = document.createElement("mww-support");
+      support.feature = f;
+      slot.replaceWith(support);
+    }
   }
 }
 

@@ -9,52 +9,214 @@ const ALL = { chrome: S("yes"), safari: S("yes"), firefox: S("yes") };
 
 export const ISSUES = [
   {
+    id: "2026-11-11",
     n: 84,
     date: "2026-11-11",
     title: "Sharing Data Beyond The Web With The Data Transfer API",
     url: "https://modernwebweekly.substack.com/p/sharing-data-beyond-the-web-with",
   },
   {
+    id: "2026-11-04",
     n: 83,
     date: "2026-11-04",
     title: "On-Device Speech Recognition In PWAs",
     url: "https://modernwebweekly.substack.com/p/on-device-speech-recognition-in-pwas",
   },
   {
+    id: "2026-10-22",
     n: 82,
     date: "2026-10-22",
     title: "How To Fix All Your PWA Issues Once And For All",
     url: "https://modernwebweekly.substack.com/p/how-to-fix-all-your-pwa-issues-once",
   },
   {
+    id: "2026-10-14",
     n: 81,
     date: "2026-10-14",
     title: "How The <geolocation> Element Solves A Permissions Headache",
     url: "https://modernwebweekly.substack.com/p/how-the-geolocation-element-solves",
   },
   {
+    id: "2026-09-30",
     n: 80,
     date: "2026-09-30",
     title: "So, What's Up With The iOS27 Blur?",
     url: "https://modernwebweekly.substack.com/p/so-whats-up-with-the-ios27-blur",
   },
   {
+    id: "2026-09-10",
     n: 79,
     date: "2026-09-10",
     title: "When Users Are Reluctant To Install Your PWA",
     url: "https://modernwebweekly.substack.com/p/when-users-are-reluctant-to-install",
   },
   {
+    id: "2026-09-03",
     n: 78,
     date: "2026-09-03",
     title: "What Makes A PWA Installable?",
     url: "https://modernwebweekly.substack.com/p/what-makes-a-pwa-installable",
   },
   {
-    n: 77,
+    id: "2026-08-20",
+    n: 78,
     date: "2026-08-20",
     title: "When Push Notifications Don't Show Up On Your Samsung Phone",
     url: "https://modernwebweekly.substack.com/p/when-push-notifications-dont-show",
+  },
+  {
+    id: "2026-07-24",
+    n: 77,
+    date: "2026-07-24",
+    title: "The State Of Link Capturing in PWAs",
+    url: "https://modernwebweekly.substack.com/p/the-state-of-link-capturing-in-pwas",
+  },
+  {
+    id: "2026-07-09",
+    n: 76,
+    date: "2026-07-09",
+    title: "Introducing pwa-check: An Automated PWA Health Check Tool",
+    url: "https://modernwebweekly.substack.com/p/introducing-pwa-check-an-automated",
+  },
+  {
+    id: "2026-07-02",
+    n: 75,
+    date: "2026-07-02",
+    title: "Indicate Unread Notifications With The Badging API",
+    url: "https://modernwebweekly.substack.com/p/indicate-unread-notifications-with",
+  },
+  {
+    id: "2026-05-28",
+    n: null,
+    date: "2026-05-28",
+    title: "File System Access And Persistent Storage For Web Apps",
+    url: "https://modernwebweekly.substack.com/p/file-system-access-and-persistent",
+  },
+  {
+    id: "2026-05-21",
+    n: null,
+    date: "2026-05-21",
+    title: "A Picture-in-Picture window with arbitrary HTML",
+    url: "https://modernwebweekly.substack.com/p/a-picture-in-picture-window-with",
+  },
+  {
+    id: "2026-05-07",
+    n: null,
+    date: "2026-05-07",
+    title: "Bullet-proof encryption for web apps",
+    url: "https://modernwebweekly.substack.com/p/bullet-proof-encryption-for-web-apps",
+  },
+  {
+    id: "2026-03-06",
+    n: null,
+    date: "2026-03-06",
+    title: "Modern Web Weekly #68",
+    url: "https://modernwebweekly.substack.com/p/modern-web-weekly-68",
+  },
+  {
+    id: "2026-03-20",
+    n: 69,
+    date: "2026-03-20",
+    title: "Modern Web Weekly #69",
+    url: "https://modernwebweekly.substack.com/p/modern-web-weekly-69",
+  },
+  {
+    id: "2026-02-19",
+    n: 67,
+    date: "2026-02-19",
+    title: "Modern Web Weekly #67",
+    url: "https://modernwebweekly.substack.com/p/modern-web-weekly-67",
+  },
+  {
+    id: "2026-02-05",
+    n: 66,
+    date: "2026-02-05",
+    title: "Modern Web Weekly #66",
+    url: "https://modernwebweekly.substack.com/p/modern-web-weekly-66",
+  },
+  {
+    id: "2025-11-21",
+    n: 65,
+    date: "2025-11-21",
+    title: "Modern Web Weekly #65",
+    url: "https://modernwebweekly.substack.com/p/modern-web-weekly-65",
+  },
+  {
+    id: "2025-10-16",
+    n: 61,
+    date: "2025-10-16",
+    title: "Modern Web Weekly #61",
+    url: "https://modernwebweekly.substack.com/p/modern-web-weekly-61",
+  },
+  {
+    id: "2025-06-26",
+    n: 57,
+    date: "2025-06-26",
+    title: "Modern Web Weekly #57",
+    url: "https://modernwebweekly.substack.com/p/modern-web-weekly-57",
+  },
+  {
+    id: "2025-05-23",
+    n: 54,
+    date: "2025-05-23",
+    title: "Modern Web Weekly #54",
+    url: "https://modernwebweekly.substack.com/p/modern-web-weekly-54",
+  },
+  {
+    id: "2025-04-18",
+    n: 52,
+    date: "2025-04-18",
+    title: "Modern Web Weekly #52",
+    url: "https://modernwebweekly.substack.com/p/modern-web-weekly-52",
+  },
+  {
+    id: "2025-03-28",
+    n: 50,
+    date: "2025-03-28",
+    title: "Modern Web Weekly #50",
+    url: "https://modernwebweekly.substack.com/p/modern-web-weekly-50",
+  },
+  {
+    id: "2024-10-18",
+    n: null,
+    date: "2024-10-18",
+    title: "How To Make Sense Of Page Events",
+    url: "https://modernwebweekly.substack.com/p/how-to-make-sense-of-page-events",
+  },
+  {
+    id: "2024-06-28",
+    n: null,
+    date: "2024-06-28",
+    title: "Multi-Page App View Transitions Are Coming",
+    url: "https://modernwebweekly.substack.com/p/multi-page-app-view-transitions-are",
+  },
+  {
+    id: "2024-06-18",
+    n: null,
+    date: "2024-06-18",
+    title: "Pure CSS Animated Accordion",
+    url: "https://modernwebweekly.substack.com/p/pure-css-animated-accordion",
+  },
+  {
+    id: "2024-05-25",
+    n: null,
+    date: "2024-05-25",
+    title: "How To Implement A Bottom Sheet With A Dialog",
+    url: "https://modernwebweekly.substack.com/p/how-to-implement-a-bottom-sheet-with",
+  },
+  {
+    id: "2024-03-08",
+    n: null,
+    date: "2024-03-08",
+    title: "Open Files With A PWA",
+    url: "https://modernwebweekly.substack.com/p/open-files-with-a-pwa",
+  },
+  {
+    id: "2024-01-11",
+    n: null,
+    date: "2024-01-11",
+    title: "Web Components Can Now Be Form Controls",
+    url: "https://modernwebweekly.substack.com/p/web-components-can-now-be-form-controls",
   },
 ];
 
@@ -63,7 +225,7 @@ export const FEATURES = [
   {
     id: "data-transfer",
     demo: "dataTransfer",
-    issue: 84,
+    issueId: "2026-11-11",
     cat: "share",
     tags: ["drag & drop", "clipboard", "MIME"],
     support: { chrome: S("yes"), safari: S("yes"), firefox: S("yes") },
@@ -120,7 +282,7 @@ export const FEATURES = [
   {
     id: "persistent-storage",
     demo: "persistentStorage",
-    issue: 84,
+    issueId: "2026-11-11",
     cat: "pwa",
     tags: ["persistence", "quota", "eviction"],
     support: ALL,
@@ -174,7 +336,7 @@ export const FEATURES = [
   {
     id: "local-speech",
     demo: "localSpeech",
-    issue: 83,
+    issueId: "2026-11-04",
     cat: "device",
     tags: ["speech", "offline", "language pack"],
     support: { chrome: S("yes"), safari: S("no"), firefox: S("yes", "160+") },
@@ -228,7 +390,7 @@ export const FEATURES = [
   {
     id: "declarative-patching",
     demo: "patching",
-    issue: 83,
+    issueId: "2026-11-04",
     tags: ["streaming", "markers", "SSR"],
     cat: "stream",
     support: {
@@ -286,7 +448,7 @@ export const FEATURES = [
   {
     id: "geolocation-element",
     demo: "geolocation",
-    issue: 81,
+    issueId: "2026-10-14",
     cat: "device",
     tags: ["geolocation", "permissions", "declarative"],
     support: { chrome: S("yes", "154+"), safari: S("no"), firefox: S("no") },
@@ -339,7 +501,7 @@ export const FEATURES = [
   {
     id: "notification-navigate",
     demo: "notification",
-    issue: 81,
+    issueId: "2026-10-14",
     cat: "pwa",
     tags: ["notifications", "navigate", "actions"],
     support: { chrome: S("no"), safari: S("yes", "18.4+"), firefox: S("yes", "158+") },
@@ -393,7 +555,7 @@ export const FEATURES = [
   {
     id: "sw-lifecycle",
     demo: "swLifecycle",
-    issue: 82,
+    issueId: "2026-10-22",
     cat: "pwa",
     tags: ["service worker", "cache", "updates"],
     support: ALL,
@@ -447,8 +609,8 @@ export const FEATURES = [
   {
     id: "installability",
     demo: "manifest",
-    issue: 78,
-    moreIssues: [79, 81],
+    issueId: "2026-09-03",
+    moreIssueIds: ["2026-09-10", "2026-10-14"],
     cat: "pwa",
     tags: ["manifest", "install", "screenshots"],
     support: {
@@ -506,7 +668,7 @@ export const FEATURES = [
   {
     id: "ios-statusbar",
     demo: "iosStatusBar",
-    issue: 80,
+    issueId: "2026-09-30",
     cat: "platform",
     tags: ["iOS", "safe area", "PWA"],
     support: { platform: "iOS 27" },
@@ -559,7 +721,7 @@ export const FEATURES = [
   {
     id: "hint-popover",
     demo: "hintPopover",
-    issue: 78,
+    issueId: "2026-09-03",
     cat: "css",
     tags: ["popover", "tooltip", "light dismiss"],
     support: { chrome: S("yes"), safari: S("part", "TP 251"), firefox: S("no") },
@@ -613,7 +775,7 @@ export const FEATURES = [
   {
     id: "attr-function",
     demo: "attrCss",
-    issue: 78,
+    issueId: "2026-09-03",
     cat: "css",
     tags: ["CSS", "attr()", "typed"],
     support: {
@@ -671,7 +833,7 @@ export const FEATURES = [
   {
     id: "window-controls",
     demo: "wco",
-    issue: 80,
+    issueId: "2026-09-30",
     cat: "pwa",
     tags: ["PWA", "title bar", "env()"],
     support: { chrome: S("yes"), safari: S("no"), firefox: S("no") },
@@ -720,17 +882,1085 @@ export const FEATURES = [
       },
     },
   },
+
+
+
+  /* ---------------------------------------------------------------------- */
+  {
+    id: "app-badging",
+    demo: "badging",
+    issueId: "2026-07-02",
+    cat: "pwa",
+    tags: ["badge", "dock", "unread"],
+    support: { chrome: S("yes"), safari: S("yes"), firefox: S("no") },
+    docs: [
+      { label: "MDN · Badging API", href: "https://developer.mozilla.org/en-US/docs/Web/API/Badging_API" },
+      { label: "MDN · Navigator.setAppBadge()", href: "https://developer.mozilla.org/en-US/docs/Web/API/Navigator/setAppBadge" },
+      { label: "MDN · Navigator.clearAppBadge()", href: "https://developer.mozilla.org/en-US/docs/Web/API/Navigator/clearAppBadge" },
+      { label: "whatpwacando.today · notifications", href: "https://whatpwacando.today/notifications" },
+    ],
+    i18n: {
+      en: {
+        title: "App badging",
+        tagline: "A number on the icon, without a notification.",
+        summary: "setAppBadge() and clearAppBadge() put an unread count on the installed app.",
+        body: [
+          "An installed web app can show an unread count on its icon, in the dock or on the home screen. `navigator.setAppBadge(n)` sets it, `clearAppBadge()` removes it, and calling `setAppBadge()` with no argument shows a plain dot. Chrome, Edge and Safari support it; Firefox does not.",
+          "It is not tied to notifications — you decide what the number means. The usual place is the `push` handler in a service worker, but you can also update it on `visibilitychange` once the user has read their messages. Nothing appears while the app is open in a tab, only when it is installed.",
+        ],
+      },
+      da: {
+        title: "App-badge",
+        tagline: "Et tal på ikonet, uden en notifikation.",
+        summary: "setAppBadge() og clearAppBadge() sætter et ulæst-tal på den installerede app.",
+        body: [
+          "En installeret webapp kan vise et ulæst-tal på ikonet, i docken eller på hjemmeskærmen. `navigator.setAppBadge(n)` sætter det, `clearAppBadge()` fjerner det, og `setAppBadge()` uden argument viser en prik. Chrome, Edge og Safari understøtter det; Firefox gør ikke.",
+          "Det er ikke bundet til notifikationer — du bestemmer, hvad tallet betyder. Det typiske sted er `push`-handleren i en service worker, men du kan også opdatere det på `visibilitychange`, når brugeren har læst sine beskeder. Der vises intet, mens appen er åben i en fane — kun når den er installeret.",
+        ],
+      },
+      es: {
+        title: "Insignia de app",
+        tagline: "Un número en el icono, sin notificación.",
+        summary: "setAppBadge() y clearAppBadge() ponen un contador de no leídos en la app instalada.",
+        body: [
+          "Una web app instalada puede mostrar un contador de no leídos en su icono, en el dock o en la pantalla de inicio. `navigator.setAppBadge(n)` lo pone, `clearAppBadge()` lo quita y `setAppBadge()` sin argumentos muestra un punto. Chrome, Edge y Safari lo admiten; Firefox no.",
+          "No está atado a las notificaciones: tú decides qué significa el número. El sitio habitual es el manejador `push` de un service worker, pero también puedes actualizarlo en `visibilitychange` cuando el usuario ha leído sus mensajes. No aparece nada mientras la app está abierta en una pestaña, solo cuando está instalada.",
+        ],
+      },
+      ch: {
+        title: "应用角标",
+        tagline: "图标上的数字，不用发通知。",
+        summary: "setAppBadge() 和 clearAppBadge() 给已安装的应用加上未读计数。",
+        body: [
+          "已安装的 Web 应用可以在图标、程序坞或主屏幕上显示未读数。`navigator.setAppBadge(n)` 设置它，`clearAppBadge()` 清除它，不带参数的 `setAppBadge()` 只显示一个小圆点。Chrome、Edge 和 Safari 支持，Firefox 不支持。",
+          "它和通知没有绑定——数字代表什么由你决定。常见位置是 service worker 的 `push` 处理器，也可以在用户读完消息后的 `visibilitychange` 里更新。应用在标签页里打开时不会显示，只有安装后才出现。",
+        ],
+      },
+    },
+  },
+
+  /* ---------------------------------------------------------------------- */
+  {
+    id: "link-capturing",
+    demo: "linkCapture",
+    issueId: "2026-07-24",
+    cat: "pwa",
+    tags: ["PWA", "scope", "deep links"],
+    support: { chrome: S("part"), safari: S("part"), firefox: S("no") },
+    docs: [
+      { label: "MDN · launch_handler", href: "https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Manifest/Reference/launch_handler" },
+      { label: "MDN · handle_links", href: "https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Manifest/Reference/handle_links" },
+      { label: "web.dev · Link capturing", href: "https://web.dev/articles/link-capturing" },
+      { label: "whatpwacando.today", href: "https://whatpwacando.today" },
+    ],
+    i18n: {
+      en: {
+        title: "Link capturing",
+        tagline: "Send in-scope links to the installed app, not a new tab.",
+        summary: "launch_handler decides whether a link focuses, navigates or opens a new app window.",
+        body: [
+          "Native apps capture links inside their scope: tap an Instagram link and the app opens. PWAs can now do the same for URLs inside the manifest's `scope` — the link reaches the installed app instead of opening yet another browser tab.",
+          "`launch_handler.client_mode` decides what happens when a launch arrives: `focus-existing` focuses the app without navigating, `navigate-existing` focuses and navigates, `navigate-new` opens another window. Keep every route inside `scope`, and links outside it stay in the browser.",
+        ],
+      },
+      da: {
+        title: "Link capturing",
+        tagline: "Send links inden for scope til den installerede app, ikke en ny fane.",
+        summary: "launch_handler bestemmer, om et link fokuserer, navigerer eller åbner et nyt app-vindue.",
+        body: [
+          "Native apps fanger links inden for deres scope: tryk på et Instagram-link, og appen åbner. Webapps kan nu gøre det samme for URL'er inden for manifestets `scope` — linket lander i den installerede app i stedet for endnu en browserfane.",
+          "`launch_handler.client_mode` bestemmer, hvad der sker, når et link ankommer: `focus-existing` fokuserer appen uden at navigere, `navigate-existing` fokuserer og navigerer, `navigate-new` åbner endnu et vindue. Hold alle ruter inden for `scope`, så bliver links udenfor i browseren.",
+        ],
+      },
+      es: {
+        title: "Captura de enlaces",
+        tagline: "Manda los enlaces dentro del scope a la app instalada, no a otra pestaña.",
+        summary: "launch_handler decide si un enlace enfoca, navega o abre otra ventana de la app.",
+        body: [
+          "Las apps nativas capturan los enlaces dentro de su scope: tocas un enlace de Instagram y se abre la app. Las PWA ya pueden hacer lo mismo con las URL dentro del `scope` del manifest: el enlace llega a la app instalada en vez de abrir otra pestaña.",
+          "`launch_handler.client_mode` decide qué pasa cuando llega un lanzamiento: `focus-existing` enfoca la app sin navegar, `navigate-existing` enfoca y navega, `navigate-new` abre otra ventana. Mantén todas las rutas dentro de `scope` y los enlaces de fuera seguirán en el navegador.",
+        ],
+      },
+      ch: {
+        title: "链接捕获",
+        tagline: "把 scope 内的链接交给已安装的应用，而不是新标签页。",
+        summary: "launch_handler 决定链接是聚焦、导航，还是打开新的应用窗口。",
+        body: [
+          "原生应用会捕获自己 scope 内的链接：点一个 Instagram 链接，应用就打开了。PWA 现在也能对 manifest 里 `scope` 内的 URL 这么做——链接会进入已安装的应用，而不是再开一个浏览器标签页。",
+          "`launch_handler.client_mode` 决定链接到达时发生什么：`focus-existing` 只聚焦不导航，`navigate-existing` 聚焦并导航，`navigate-new` 再开一个窗口。把所有路由都放在 `scope` 内，scope 之外的链接仍然留在浏览器里。",
+        ],
+      },
+    },
+  },
+
+  /* ---------------------------------------------------------------------- */
+  {
+    id: "file-system-access",
+    demo: "fileSystem",
+    issueId: "2026-05-28",
+    cat: "device",
+    tags: ["files", "handles", "permissions"],
+    support: { chrome: S("yes"), safari: S("no"), firefox: S("no") },
+    docs: [
+      { label: "MDN · File System API", href: "https://developer.mozilla.org/en-US/docs/Web/API/File_System_API" },
+      { label: "MDN · showOpenFilePicker()", href: "https://developer.mozilla.org/en-US/docs/Web/API/Window/showOpenFilePicker" },
+      { label: "MDN · FileSystemFileHandle", href: "https://developer.mozilla.org/en-US/docs/Web/API/FileSystemFileHandle" },
+      { label: "web.dev · File System Access", href: "https://web.dev/articles/file-system-access" },
+    ],
+    i18n: {
+      en: {
+        title: "File System Access",
+        tagline: "Open, edit and save real files from the page.",
+        summary: "showOpenFilePicker() and createWritable() — with a permission you can keep.",
+        body: [
+          "`showOpenFilePicker()` returns a file handle instead of a copy, `createWritable()` writes back to the same file, and `showSaveFilePicker()` picks a new one. No upload, no download folder: the user chooses the file and the app edits it in place.",
+          "Handles can survive a reload if the user grants persistent permission: `queryPermission({mode:'readwrite'})` asks quietly, `requestPermission()` needs a gesture. Store handles in IndexedDB, not localStorage. Chromium only; Firefox and Safari keep the classic input and download.",
+        ],
+      },
+      da: {
+        title: "File System Access",
+        tagline: "Åbn, redigér og gem rigtige filer fra siden.",
+        summary: "showOpenFilePicker() og createWritable() — med en tilladelse, du kan beholde.",
+        body: [
+          "`showOpenFilePicker()` giver et fil-håndtag i stedet for en kopi, `createWritable()` skriver tilbage til den samme fil, og `showSaveFilePicker()` vælger en ny. Ingen upload, ingen download-mappe: brugeren vælger filen, og appen redigerer den på stedet.",
+          "Håndtag kan overleve en genindlæsning, hvis brugeren giver varig tilladelse: `queryPermission({mode:'readwrite'})` spørger stille, `requestPermission()` kræver et klik. Gem håndtag i IndexedDB, ikke localStorage. Kun Chromium; Firefox og Safari bruger det klassiske input og download.",
+        ],
+      },
+      es: {
+        title: "Acceso al sistema de archivos",
+        tagline: "Abre, edita y guarda archivos reales desde la página.",
+        summary: "showOpenFilePicker() y createWritable(), con un permiso que se puede conservar.",
+        body: [
+          "`showOpenFilePicker()` devuelve un handle en vez de una copia, `createWritable()` escribe en el mismo archivo y `showSaveFilePicker()` elige uno nuevo. Sin subidas ni carpetas de descargas: el usuario elige el archivo y la app lo edita en su sitio.",
+          "Los handles sobreviven a una recarga si el usuario concede permiso persistente: `queryPermission({mode:'readwrite'})` pregunta en silencio y `requestPermission()` necesita un gesto. Guarda los handles en IndexedDB, no en localStorage. Solo Chromium; Firefox y Safari mantienen el input clásico y la descarga.",
+        ],
+      },
+      ch: {
+        title: "文件系统访问",
+        tagline: "在页面里打开、编辑、保存真实文件。",
+        summary: "showOpenFilePicker() 和 createWritable()——权限还可以保留。",
+        body: [
+          "`showOpenFilePicker()` 返回的是文件句柄而不是副本，`createWritable()` 写回同一个文件，`showSaveFilePicker()` 另选一个。不上传、不落下载文件夹：用户选文件，应用就地编辑。",
+          "如果用户授予持久权限，句柄可以跨刷新保留：`queryPermission({mode:'readwrite'})` 静默询问，`requestPermission()` 需要用户手势。句柄要存在 IndexedDB 里，不要放 localStorage。目前只有 Chromium；Firefox 和 Safari 仍用传统 input 加下载。",
+        ],
+      },
+    },
+  },
+
+  /* ---------------------------------------------------------------------- */
+  {
+    id: "document-pip",
+    demo: "pip",
+    issueId: "2026-05-21",
+    cat: "device",
+    tags: ["PiP", "always on top", "window"],
+    support: { chrome: S("yes"), safari: S("no"), firefox: S("no") },
+    docs: [
+      { label: "MDN · Document Picture-in-Picture API", href: "https://developer.mozilla.org/en-US/docs/Web/API/Document_Picture-in-Picture_API" },
+      { label: "MDN · requestWindow()", href: "https://developer.mozilla.org/en-US/docs/Web/API/DocumentPictureInPicture/requestWindow" },
+      { label: "Chrome for Developers · Document PiP", href: "https://developer.chrome.com/docs/web-platform/document-picture-in-picture" },
+    ],
+    i18n: {
+      en: {
+        title: "Document Picture-in-Picture",
+        tagline: "Any HTML in a floating window that stays on top.",
+        summary: "documentPictureInPicture.requestWindow() gives you a real window you can fill.",
+        body: [
+          "Video PiP only takes a video element. The Document PiP API opens a separate always-on-top window you can fill with arbitrary HTML: a timer, a queue, transport controls. `requestWindow({width, height})` must be called from a user gesture.",
+          "The new window starts empty, so copy the styles you need and keep the DOM in sync — or render a small, self-contained view of its own. Chrome and Edge support it; Safari and Firefox do not. Always keep the page itself as the fallback.",
+        ],
+      },
+      da: {
+        title: "Document Picture-in-Picture",
+        tagline: "Vilkårlig HTML i et flydende vindue, der bliver ovenpå.",
+        summary: "documentPictureInPicture.requestWindow() giver et rigtigt vindue, du kan fylde.",
+        body: [
+          "Video-PiP tager kun et video-element. Document PiP åbner et separat vindue, der altid ligger øverst, og som du kan fylde med vilkårlig HTML: en timer, en kø, afspilningsknapper. `requestWindow({width, height})` skal kaldes fra et brugerklik.",
+          "Det nye vindue starter tomt, så kopiér de styles, du har brug for, og hold DOM'en i sync — eller tegn en lille, selvstændig visning. Chrome og Edge understøtter det; Safari og Firefox gør ikke. Hav altid selve siden som fallback.",
+        ],
+      },
+      es: {
+        title: "Document Picture-in-Picture",
+        tagline: "HTML arbitrario en una ventana flotante que queda encima.",
+        summary: "documentPictureInPicture.requestWindow() te da una ventana real que puedes llenar.",
+        body: [
+          "El PiP de vídeo solo acepta un elemento de vídeo. La API Document PiP abre una ventana aparte, siempre encima, que puedes llenar con HTML arbitrario: un temporizador, una cola, controles de reproducción. `requestWindow({width, height})` debe llamarse desde un gesto del usuario.",
+          "La ventana nueva empieza vacía, así que copia los estilos que necesites y mantén el DOM sincronizado, o dibuja una vista pequeña y autónoma. Chrome y Edge lo admiten; Safari y Firefox no. Deja siempre la propia página como alternativa.",
+        ],
+      },
+      ch: {
+        title: "文档画中画",
+        tagline: "任意 HTML 放进置顶的浮动窗口。",
+        summary: "documentPictureInPicture.requestWindow() 给你一个可以填内容的真窗口。",
+        body: [
+          "视频画中画只能放 video 元素。Document PiP 打开一个独立的置顶窗口，可以填任意 HTML：计时器、队列、播放控制。`requestWindow({width, height})` 必须由用户手势触发。",
+          "新窗口是空的，所以要复制需要的样式并保持 DOM 同步——或者画一个自成一体的小视图。Chrome 和 Edge 支持，Safari 和 Firefox 不支持。始终把页面本身留作回退。",
+        ],
+      },
+    },
+  },
+
+  /* ---------------------------------------------------------------------- */
+  {
+    id: "web-crypto",
+    demo: "crypto",
+    issueId: "2026-05-07",
+    cat: "device",
+    tags: ["AES-GCM", "PBKDF2", "crypto.subtle"],
+    support: ALL,
+    docs: [
+      { label: "MDN · SubtleCrypto", href: "https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto" },
+      { label: "MDN · deriveKey()", href: "https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/deriveKey" },
+      { label: "MDN · encrypt()", href: "https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/encrypt" },
+      { label: "OWASP · Password storage", href: "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html" },
+    ],
+    i18n: {
+      en: {
+        title: "Web Crypto encryption",
+        tagline: "AES-GCM in the browser, with a key derived from a passphrase.",
+        summary: "PBKDF2 to derive, AES-GCM to seal — no library, no server.",
+        body: [
+          "`crypto.subtle` ships with the browser: derive a key from a passphrase with PBKDF2, then encrypt with AES-GCM. The ciphertext, the IV and the salt are all you need to decrypt, and none of them is secret.",
+          "Use a fresh random IV for every message, a high iteration count (OWASP suggests 600 000 for PBKDF2-SHA256 today), and never reuse a key/IV pair with GCM. The API is async and works offline; the hard part is key management, not the maths.",
+        ],
+      },
+      da: {
+        title: "Web Crypto-kryptering",
+        tagline: "AES-GCM i browseren med en nøgle udledt af en adgangssætning.",
+        summary: "PBKDF2 til at udlede, AES-GCM til at forsegle — intet bibliotek, ingen server.",
+        body: [
+          "`crypto.subtle` følger med browseren: udled en nøgle fra en adgangssætning med PBKDF2, og krypter med AES-GCM. Ciphertext, IV og salt er alt, du skal bruge for at dekryptere — og ingen af dem er hemmelige.",
+          "Brug en ny tilfældig IV til hver besked, en høj iterationstælling (OWASP foreslår 600.000 for PBKDF2-SHA256 i dag), og genbrug aldrig et nøgle/IV-par med GCM. API'et er asynkront og virker offline; det svære er nøglehåndtering, ikke matematikken.",
+        ],
+      },
+      es: {
+        title: "Cifrado con Web Crypto",
+        tagline: "AES-GCM en el navegador, con una clave derivada de una contraseña.",
+        summary: "PBKDF2 para derivar, AES-GCM para sellar: sin librería y sin servidor.",
+        body: [
+          "`crypto.subtle` viene con el navegador: deriva una clave de una contraseña con PBKDF2 y cifra con AES-GCM. El criptograma, el IV y la sal son todo lo que necesitas para descifrar, y ninguno es secreto.",
+          "Usa un IV aleatorio nuevo para cada mensaje, un número de iteraciones alto (OWASP sugiere 600 000 para PBKDF2-SHA256 hoy) y no reutilices nunca un par clave/IV con GCM. La API es asíncrona y funciona sin conexión; lo difícil es gestionar la clave, no las matemáticas.",
+        ],
+      },
+      ch: {
+        title: "Web Crypto 加密",
+        tagline: "浏览器里的 AES-GCM，密钥由口令派生。",
+        summary: "PBKDF2 派生，AES-GCM 封装——不用库，不用服务器。",
+        body: [
+          "`crypto.subtle` 是浏览器自带的：用 PBKDF2 从口令派生密钥，再用 AES-GCM 加密。密文、IV 和 salt 就是解密所需的全部，而它们都不是秘密。",
+          "每条消息都用新的随机 IV，迭代次数要够高（OWASP 目前建议 PBKDF2-SHA256 用 600000 次），并且绝不要复用同一对密钥和 IV。API 是异步的，离线可用；难的是密钥管理，不是数学。",
+        ],
+      },
+    },
+  },
+
+  /* ---------------------------------------------------------------------- */
+  {
+    id: "base-select",
+    demo: "baseSelect",
+    issueId: "2026-03-06",
+    cat: "css",
+    tags: ["select", "base-select", "forms"],
+    support: { chrome: S("part"), safari: S("yes"), firefox: S("no") },
+    docs: [
+      { label: "MDN · appearance: base-select", href: "https://developer.mozilla.org/en-US/docs/Web/CSS/appearance" },
+      { label: "MDN · ::picker()", href: "https://developer.mozilla.org/en-US/docs/Web/CSS/::picker" },
+      { label: "Chrome for Developers · Customizable select", href: "https://developer.chrome.com/blog/a-customizable-select" },
+      { label: "Open UI · select", href: "https://open-ui.org/components/select.research" },
+    ],
+    i18n: {
+      en: {
+        title: "Customisable select",
+        tagline: "A native picker you can actually style.",
+        summary: "appearance: base-select opens up the button and the option list.",
+        body: [
+          "A `<select>` used to be a black box: you could style the closed control a little, never the list. With `appearance: base-select` the browser hands over the internals — `::picker(select)`, `::picker-icon`, and `<option>` elements that can contain markup.",
+          "You keep the native popup behaviour, keyboard support and platform conventions, and gain rich options with icons and descriptions. It is progressive: browsers without it show the classic select. Safari shipped it first, Chromium is catching up.",
+        ],
+      },
+      da: {
+        title: "Tilpasset select",
+        tagline: "En native dropdown, du faktisk kan style.",
+        summary: "appearance: base-select åbner knappen og selve listen.",
+        body: [
+          "En `<select>` var før en sort boks: du kunne style den lukkede kontrol lidt, aldrig listen. Med `appearance: base-select` giver browseren indmaden — `::picker(select)`, `::picker-icon` og `<option>`-elementer, der må indeholde markup.",
+          "Du beholder native popup-adfærd, tastaturnavigation og platformens konventioner og får rige valgmuligheder med ikoner og beskrivelser. Det er progressivt: browsere uden viser den klassiske select. Safari kom først, Chromium følger efter.",
+        ],
+      },
+      es: {
+        title: "Select personalizable",
+        tagline: "Un desplegable nativo que por fin puedes estilizar.",
+        summary: "appearance: base-select abre el botón y la lista de opciones.",
+        body: [
+          "Un `<select>` era una caja negra: podías estilizar un poco el control cerrado, nunca la lista. Con `appearance: base-select` el navegador entrega las tripas: `::picker(select)`, `::picker-icon` y `<option>` que pueden contener marcado.",
+          "Mantienes el comportamiento nativo, el teclado y las convenciones de la plataforma, y ganas opciones ricas con iconos y descripciones. Es progresivo: los navegadores sin soporte muestran el select clásico. Safari llegó primero; Chromium va detrás.",
+        ],
+      },
+      ch: {
+        title: "可定制 select",
+        tagline: "终于能写样式的原生下拉。",
+        summary: "appearance: base-select 打开按钮和选项列表的内部结构。",
+        body: [
+          "以前的 `<select>` 是黑盒：关闭状态的控件能改一点，列表完全不行。用 `appearance: base-select`，浏览器把内部交出来——`::picker(select)`、`::picker-icon`，以及可以放标记的 `<option>`。",
+          "你保留原生弹层行为、键盘操作和平台惯例，同时获得带图标和说明的富选项。它是渐进的：不支持的浏览器显示经典 select。Safari 先支持，Chromium 正在跟上。",
+        ],
+      },
+    },
+  },
+
+
+  /* ---------------------------------------------------------------------- */
+  {
+    id: "web-install",
+    demo: "webInstall",
+    issueId: "2025-11-21",
+    cat: "pwa",
+    tags: ["navigator.install()", "install", "origin trial"],
+    support: { chrome: S("yes", "143"), safari: S("no"), firefox: S("no") },
+    docs: [
+      { label: "MDN · Navigator.install()", href: "https://developer.mozilla.org/en-US/docs/Web/API/Navigator/install" },
+      { label: "web.dev · Web Install API", href: "https://web.dev/articles/web-install-api" },
+      { label: "Chrome for Developers · install API", href: "https://developer.chrome.com/docs/capabilities/web-install" },
+    ],
+    i18n: {
+      en: {
+        title: "Web Install API",
+        tagline: "Install a web app without leaving the app.",
+        summary: "navigator.install() starts the platform install flow for another app.",
+        body: [
+          "`navigator.install()` installs a web app from inside another web app — a store, a dashboard, a launcher. Call it with no arguments to install the current app, or pass a manifest URL to install a different one.",
+          "The promise resolves with `installed`, `userDeclined` or `notSupported`, and it must run from a user gesture. Chrome 143 shipped it as an origin trial; Safari has its own install affordances and no equivalent API.",
+        ],
+      },
+      da: {
+        title: "Web Install API",
+        tagline: "Installer en webapp uden at forlade appen.",
+        summary: "navigator.install() starter platformens installation af en anden app.",
+        body: [
+          "`navigator.install()` installerer en webapp inde fra en anden webapp — en butik, et dashboard, en launcher. Kald den uden argumenter for at installere den nuværende app, eller giv en manifest-URL for at installere en anden.",
+          "Løftet giver `installed`, `userDeclined` eller `notSupported`, og det skal køre fra et brugerklik. Chrome 143 sendte det som origin trial; Safari har sine egne installationstiltag og ingen tilsvarende API.",
+        ],
+      },
+      es: {
+        title: "Web Install API",
+        tagline: "Instala una web app sin salir de la app.",
+        summary: "navigator.install() inicia el flujo de instalación de otra app.",
+        body: [
+          "`navigator.install()` instala una web app desde dentro de otra: una tienda, un panel, un lanzador. Llámalo sin argumentos para instalar la app actual, o pasa una URL de manifest para instalar otra.",
+          "La promesa resuelve `installed`, `userDeclined` o `notSupported`, y debe ejecutarse desde un gesto del usuario. Chrome 143 lo lanzó como origin trial; Safari tiene sus propios mecanismos y ninguna API equivalente.",
+        ],
+      },
+      ch: {
+        title: "Web Install API",
+        tagline: "不离开应用，也能安装另一个 Web 应用。",
+        summary: "navigator.install() 调起平台安装流程。",
+        body: [
+          "`navigator.install()` 让你在一个 Web 应用里安装另一个 Web 应用——商店、控制台、启动器都行。不带参数安装当前应用，传 manifest URL 安装别的应用。",
+          "Promise 返回 `installed`、`userDeclined` 或 `notSupported`，并且必须由用户手势触发。Chrome 143 以 origin trial 形式发布；Safari 有自己的安装方式，没有对应 API。",
+        ],
+      },
+    },
+  },
+
+  /* ---------------------------------------------------------------------- */
+  {
+    id: "install-element",
+    demo: "installElement",
+    issueId: "2026-02-19",
+    cat: "pwa",
+    tags: ["<install>", "declarative", "proposal"],
+    support: { chrome: S("part", "proposal"), safari: S("no"), firefox: S("no") },
+    docs: [
+      { label: "WICG · Web Install API explainer", href: "https://github.com/WICG/web-install" },
+      { label: "MDN · Navigator.install()", href: "https://developer.mozilla.org/en-US/docs/Web/API/Navigator/install" },
+      { label: "Modern Web Weekly #67", href: "https://modernwebweekly.substack.com/p/modern-web-weekly-67" },
+    ],
+    i18n: {
+      en: {
+        title: "A declarative install element",
+        tagline: "An install button you do not have to wire up.",
+        summary: "The proposed <install> element bundles the prompt and its state.",
+        body: [
+          "The Web Install API still needs JavaScript and a click. The proposed `<install>` element wraps both: add it to the page with a `src`, and the browser renders a button that installs that app — and disables itself once it is installed.",
+          "It is a proposal, so nothing is shipped yet; the demo shows the markup and the states it would have. Until then, `navigator.install()` behind your own button is the closest you get.",
+        ],
+      },
+      da: {
+        title: "Et deklarativt install-element",
+        tagline: "En installationsknap, du ikke skal koble op.",
+        summary: "Det foreslåede <install>-element samler prompt og tilstand.",
+        body: [
+          "Web Install API kræver stadig JavaScript og et klik. Det foreslåede `<install>`-element samler begge: sæt det på siden med en `src`, og browseren tegner en knap, der installerer appen — og deaktiverer sig selv, når den er installeret.",
+          "Det er et forslag, så intet er udgivet endnu; demoen viser markup og de tilstande, det ville have. Indtil da er `navigator.install()` bag din egen knap det nærmeste.",
+        ],
+      },
+      es: {
+        title: "Un elemento install declarativo",
+        tagline: "Un botón de instalación sin cablear nada.",
+        summary: "El elemento <install> propuesto incluye el prompt y su estado.",
+        body: [
+          "La Web Install API necesita JavaScript y un clic. El elemento `<install>` propuesto envuelve ambos: ponlo en la página con un `src` y el navegador dibuja un botón que instala esa app, y se desactiva cuando ya está instalada.",
+          "Es una propuesta, así que aún no hay nada publicado; la demo muestra el marcado y los estados que tendría. Por ahora, `navigator.install()` tras tu propio botón es lo más cercano.",
+        ],
+      },
+      ch: {
+        title: "声明式安装元素",
+        tagline: "不用写逻辑的安装按钮。",
+        summary: "提案中的 <install> 元素把提示和状态包在一起。",
+        body: [
+          "Web Install API 仍然需要 JavaScript 和一次点击。提案中的 `<install>` 元素把两者包起来：加上 `src` 放进页面，浏览器就画出一个安装按钮，装好后自动禁用。",
+          "它还是提案，尚未发布；演示展示标记和它将拥有的状态。在那之前，用 `navigator.install()` 配一个自己的按钮最接近。",
+        ],
+      },
+    },
+  },
+
+  /* ---------------------------------------------------------------------- */
+  {
+    id: "compression-streams",
+    demo: "compression",
+    issueId: "2026-02-05",
+    cat: "device",
+    tags: ["gzip", "CompressionStream", "size"],
+    support: { chrome: S("yes", "80"), safari: S("yes", "16.4"), firefox: S("yes", "113") },
+    docs: [
+      { label: "MDN · CompressionStream", href: "https://developer.mozilla.org/en-US/docs/Web/API/CompressionStream" },
+      { label: "MDN · DecompressionStream", href: "https://developer.mozilla.org/en-US/docs/Web/API/DecompressionStream" },
+      { label: "MDN · TransformStream", href: "https://developer.mozilla.org/en-US/docs/Web/API/TransformStream" },
+    ],
+    i18n: {
+      en: {
+        title: "Compression Streams",
+        tagline: "Gzip in the browser, without a library.",
+        summary: "CompressionStream and DecompressionStream turn bytes into smaller bytes.",
+        body: [
+          "`new CompressionStream('gzip')` is a `TransformStream`: pipe a blob or a stream through it and you get compressed bytes back. `DecompressionStream` does the inverse, in every modern engine.",
+          "Useful for big JSON in IndexedDB, for logs you want to keep, or before handing data to `crypto.subtle`. The demo measures the real ratio on your own text.",
+        ],
+      },
+      da: {
+        title: "Compression Streams",
+        tagline: "Gzip i browseren, uden et bibliotek.",
+        summary: "CompressionStream og DecompressionStream gør bytes mindre.",
+        body: [
+          "`new CompressionStream('gzip')` er en `TransformStream`: send en blob eller et stream igennem, og du får komprimerede bytes tilbage. `DecompressionStream` gør det modsatte, i alle moderne motorer.",
+          "Praktisk til stor JSON i IndexedDB, til logs du vil gemme, eller før data ryger gennem `crypto.subtle`. Demoen måler det rigtige forhold på din egen tekst.",
+        ],
+      },
+      es: {
+        title: "Compression Streams",
+        tagline: "Gzip en el navegador, sin librería.",
+        summary: "CompressionStream y DecompressionStream convierten bytes en menos bytes.",
+        body: [
+          "`new CompressionStream('gzip')` es un `TransformStream`: pasa un blob o un stream y obtienes bytes comprimidos. `DecompressionStream` hace lo contrario, en todos los motores modernos.",
+          "Útil para JSON grande en IndexedDB, para logs que quieres conservar o antes de pasar datos a `crypto.subtle`. La demo mide la proporción real con tu texto.",
+        ],
+      },
+      ch: {
+        title: "压缩流",
+        tagline: "浏览器里的 gzip，不用库。",
+        summary: "CompressionStream 和 DecompressionStream 把字节变小。",
+        body: [
+          "`new CompressionStream('gzip')` 是一个 `TransformStream`：把 blob 或流喂进去，拿回压缩后的字节。`DecompressionStream` 反过来，主流引擎都有。",
+          "适合 IndexedDB 里的大 JSON、想留着的日志，或者交给 `crypto.subtle` 之前。演示会用你自己的文本量出真实压缩比。",
+        ],
+      },
+    },
+  },
+
+  /* ---------------------------------------------------------------------- */
+  {
+    id: "interactive-widget",
+    demo: "interactiveWidget",
+    issueId: "2025-10-16",
+    cat: "platform",
+    tags: ["viewport", "keyboard", "mobile"],
+    support: { platform: "Chromium · meta" },
+    docs: [
+      { label: "MDN · viewport meta", href: "https://developer.mozilla.org/en-US/docs/Web/HTML/Viewport_meta_tag" },
+      { label: "Chrome for Developers · interactive-widget", href: "https://developer.chrome.com/blog/viewport-resize-behavior" },
+      { label: "Modern Web Weekly #61", href: "https://modernwebweekly.substack.com/p/modern-web-weekly-61" },
+    ],
+    i18n: {
+      en: {
+        title: "interactive-widget",
+        tagline: "Decide what the on-screen keyboard does to your layout.",
+        summary: "A viewport value for resizes-content, resizes-visual and overlays-content.",
+        body: [
+          "On mobile the on-screen keyboard can resize the layout viewport, resize the visual viewport, or simply cover everything. `interactive-widget` in the viewport meta chooses: `resizes-content`, `resizes-visual` or `overlays-content`.",
+          "It decides whether your send button ends up under the keyboard. Chromium supports it; the demo simulates the three behaviours on a phone frame.",
+        ],
+      },
+      da: {
+        title: "interactive-widget",
+        tagline: "Bestem hvad tastaturet gør ved dit layout.",
+        summary: "En viewport-værdi til resizes-content, resizes-visual og overlays-content.",
+        body: [
+          "På mobil kan det virtuelle tastatur ændre layout-viewporten, den visuelle viewport eller bare lægge sig ovenpå. `interactive-widget` i viewport-metaen vælger: `resizes-content`, `resizes-visual` eller `overlays-content`.",
+          "Det afgør, om din send-knap ender under tastaturet. Chromium understøtter det; demoen simulerer de tre opførsler på en telefon.",
+        ],
+      },
+      es: {
+        title: "interactive-widget",
+        tagline: "Decide qué hace el teclado con tu layout.",
+        summary: "Un valor del viewport para resizes-content, resizes-visual y overlays-content.",
+        body: [
+          "En móvil el teclado puede redimensionar el viewport de layout, el visual, o simplemente taparlo todo. `interactive-widget` en el meta viewport elige: `resizes-content`, `resizes-visual` u `overlays-content`.",
+          "Determina si tu botón de enviar acaba debajo del teclado. Chromium lo admite; la demo simula los tres comportamientos en un teléfono.",
+        ],
+      },
+      ch: {
+        title: "interactive-widget",
+        tagline: "决定软键盘怎么影响布局。",
+        summary: "viewport 里的取值：resizes-content、resizes-visual、overlays-content。",
+        body: [
+          "在移动端，软键盘可以改变布局视口、改变视觉视口，或者直接盖住一切。viewport meta 里的 `interactive-widget` 决定用哪种：`resizes-content`、`resizes-visual` 或 `overlays-content`。",
+          "它决定你的发送按钮会不会掉到键盘下面。Chromium 支持；演示在手机框里模拟三种行为。",
+        ],
+      },
+    },
+  },
+
+  /* ---------------------------------------------------------------------- */
+  {
+    id: "declarative-push",
+    demo: "declarativePush",
+    issueId: "2025-05-23",
+    cat: "pwa",
+    tags: ["push", "declarative", "Safari"],
+    support: { chrome: S("no"), safari: S("yes", "18.4"), firefox: S("no") },
+    docs: [
+      { label: "web.dev · Declarative Web Push", href: "https://web.dev/articles/declarative-web-push" },
+      { label: "WebKit · Declarative Web Push", href: "https://webkit.org/blog/16535/meet-declarative-web-push/" },
+      { label: "MDN · showNotification()", href: "https://developer.mozilla.org/en-US/docs/Web/API/ServiceWorkerRegistration/showNotification" },
+    ],
+    i18n: {
+      en: {
+        title: "Declarative Web Push",
+        tagline: "A push payload the browser can show by itself.",
+        summary: "Put the notification in the JSON and skip the service worker wake-up.",
+        body: [
+          "Normally a push event wakes the service worker, which builds and shows a notification. Declarative Web Push sends the notification itself: `web_push: 8030` plus a `notification` object with title, body, icon and `navigate`.",
+          "The browser process shows it without starting JavaScript, which saves battery and survives a terminated worker. Safari 18.4+ supports it; other browsers still need the `push` handler.",
+        ],
+      },
+      da: {
+        title: "Declarative Web Push",
+        tagline: "En push-payload, browseren selv kan vise.",
+        summary: "Læg notifikationen i JSON'en og slip for at vække service workeren.",
+        body: [
+          "Normalt vækker en push service workeren, som bygger og viser en notifikation. Declarative Web Push sender notifikationen selv: `web_push: 8030` plus et `notification`-objekt med titel, tekst, ikon og `navigate`.",
+          "Browserprocessen viser den uden at starte JavaScript, hvilket sparer batteri og overlever en afsluttet worker. Safari 18.4+ understøtter det; andre browsere skal stadig bruge `push`-handleren.",
+        ],
+      },
+      es: {
+        title: "Declarative Web Push",
+        tagline: "Un payload que el navegador puede mostrar solo.",
+        summary: "Pon la notificación en el JSON y evita despertar al service worker.",
+        body: [
+          "Normalmente un push despierta al service worker, que construye y muestra la notificación. Declarative Web Push la envía directamente: `web_push: 8030` y un objeto `notification` con título, texto, icono y `navigate`.",
+          "El proceso del navegador la muestra sin arrancar JavaScript, lo que ahorra batería y sobrevive a un worker terminado. Safari 18.4+ lo admite; los demás siguen necesitando el manejador `push`.",
+        ],
+      },
+      ch: {
+        title: "声明式 Web Push",
+        tagline: "浏览器自己能显示的通知负载。",
+        summary: "把通知写进 JSON，不用唤醒 service worker。",
+        body: [
+          "通常 push 会唤醒 service worker，由它构建并显示通知。声明式 Web Push 直接把通知发过来：`web_push: 8030` 加一个 `notification` 对象，含标题、正文、图标和 `navigate`。",
+          "浏览器进程不启动 JavaScript 就能显示，省电，也不怕 worker 已被终止。Safari 18.4+ 支持；其他浏览器仍需 `push` 处理器。",
+        ],
+      },
+    },
+  },
+
+  /* ---------------------------------------------------------------------- */
+  {
+    id: "view-transitions",
+    demo: "viewTransitions",
+    issueId: "2025-04-18",
+    cat: "css",
+    tags: ["view transitions", "startViewTransition", "animation"],
+    support: { chrome: S("yes", "111"), safari: S("yes", "18"), firefox: S("no") },
+    docs: [
+      { label: "MDN · View Transition API", href: "https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API" },
+      { label: "MDN · startViewTransition()", href: "https://developer.mozilla.org/en-US/docs/Web/API/Document/startViewTransition" },
+      { label: "Chrome for Developers · View Transitions", href: "https://developer.chrome.com/docs/web-platform/view-transitions" },
+    ],
+    i18n: {
+      en: {
+        title: "View Transitions",
+        tagline: "Animate between two DOM states, not two pages.",
+        summary: "startViewTransition() snapshots before and after, and morphs between them.",
+        body: [
+          "`document.startViewTransition(() => updateDOM())` snapshots the old state, runs your change, snapshots the new one, and animates between them. Give elements a `view-transition-name` and they morph individually instead of cross-fading.",
+          "The default is a cross-fade; the real win is shared elements — a card that expands into a detail view, a thumbnail that becomes a hero. Chrome and Safari support it.",
+        ],
+      },
+      da: {
+        title: "View Transitions",
+        tagline: "Animer mellem to DOM-tilstande, ikke to sider.",
+        summary: "startViewTransition() tager snapshots før og efter og morpher imellem.",
+        body: [
+          "`document.startViewTransition(() => updateDOM())` tager et snapshot af den gamle tilstand, kører din ændring, tager et nyt og animerer imellem dem. Giv elementer et `view-transition-name`, og de morpher enkeltvis i stedet for at krydsfade.",
+          "Standard er en krydsfade; den store gevinst er delte elementer — et kort, der udvider sig til en detaljevisning. Chrome og Safari understøtter det.",
+        ],
+      },
+      es: {
+        title: "View Transitions",
+        tagline: "Anima entre dos estados del DOM, no entre dos páginas.",
+        summary: "startViewTransition() captura antes y después y transforma entre ambos.",
+        body: [
+          "`document.startViewTransition(() => updateDOM())` captura el estado viejo, ejecuta tu cambio, captura el nuevo y anima entre ellos. Da a los elementos un `view-transition-name` y se transforman por separado en vez de fundirse.",
+          "Por defecto hay un fundido; la verdadera ventaja son los elementos compartidos: una tarjeta que se expande a detalle. Chrome y Safari lo admiten.",
+        ],
+      },
+      ch: {
+        title: "视图过渡",
+        tagline: "在两个 DOM 状态之间动画，而不是两个页面。",
+        summary: "startViewTransition() 前后各拍一次快照，然后在中间变形。",
+        body: [
+          "`document.startViewTransition(() => updateDOM())` 先给旧状态拍快照，执行你的改动，再拍新快照，然后在两者之间做动画。给元素一个 `view-transition-name`，它们就会单独变形，而不是整体交叉淡入。",
+          "默认是淡入淡出；真正的价值在共享元素——卡片展开成详情、缩略图变成大图。Chrome 和 Safari 支持。",
+        ],
+      },
+    },
+  },
+
+  /* ---------------------------------------------------------------------- */
+  {
+    id: "css-functions",
+    demo: "cssFunctions",
+    issueId: "2025-03-28",
+    cat: "css",
+    tags: ["if()", "@function", "progress()"],
+    support: { chrome: S("part", "137"), safari: S("part"), firefox: S("no") },
+    docs: [
+      { label: "MDN · if()", href: "https://developer.mozilla.org/en-US/docs/Web/CSS/if" },
+      { label: "MDN · @function", href: "https://developer.mozilla.org/en-US/docs/Web/CSS/@function" },
+      { label: "MDN · progress()", href: "https://developer.mozilla.org/en-US/docs/Web/CSS/progress" },
+      { label: "Modern Web Weekly #50", href: "https://modernwebweekly.substack.com/p/modern-web-weekly-50" },
+    ],
+    i18n: {
+      en: {
+        title: "CSS if(), @function and progress()",
+        tagline: "Conditionals and functions, in the stylesheet.",
+        summary: "Three new primitives that move logic out of JavaScript.",
+        body: [
+          "`if(media(width > 600px): … ; else: …)` picks a value from a condition, `@function --shade(--c) { result: … }` defines a reusable function, and `progress()` maps a value from one range to another without `calc()` gymnastics.",
+          "Together they give a stylesheet vocabulary. Support is still landing, so the demo detects each one and falls back to custom properties when it is missing.",
+        ],
+      },
+      da: {
+        title: "CSS if(), @function og progress()",
+        tagline: "Betingelser og funktioner i stylesheetet.",
+        summary: "Tre nye primitiver, der flytter logik ud af JavaScript.",
+        body: [
+          "`if(media(width > 600px): … ; else: …)` vælger en værdi ud fra en betingelse, `@function --shade(--c) { result: … }` definerer en genbrugelig funktion, og `progress()` mapper en værdi fra et interval til et andet uden `calc()`-gymnastik.",
+          "Sammen giver de stylesheetet et ordforråd. Support er stadig undervejs, så demoen tjekker hver enkelt og falder tilbage til custom properties.",
+        ],
+      },
+      es: {
+        title: "CSS if(), @function y progress()",
+        tagline: "Condicionales y funciones, en la hoja de estilos.",
+        summary: "Tres primitivas que sacan lógica de JavaScript.",
+        body: [
+          "`if(media(width > 600px): … ; else: …)` elige un valor según una condición, `@function --shade(--c) { result: … }` define una función reutilizable y `progress()` mapea un valor entre rangos sin gimnasia de `calc()`.",
+          "Juntas le dan vocabulario a la hoja de estilos. El soporte aún está llegando, así que la demo detecta cada una y cae a custom properties.",
+        ],
+      },
+      ch: {
+        title: "CSS if()、@function 与 progress()",
+        tagline: "样式表里的条件与函数。",
+        summary: "三个把逻辑从 JavaScript 搬进 CSS 的新原语。",
+        body: [
+          "`if(media(width > 600px): … ; else: …)` 按条件取值，`@function --shade(--c) { result: … }` 定义可复用函数，`progress()` 把一个区间的值映射到另一个区间，不用折腾 `calc()`。",
+          "它们让样式表有了词汇。支持还在陆续落地，所以演示会逐个检测，缺了就退回自定义属性。",
+        ],
+      },
+    },
+  },
+  /* ---------------------------------------------------------------------- */
+  {
+    id: "file-handling",
+    demo: "fileHandling",
+    issueId: "2024-03-08",
+    cat: "pwa",
+    tags: ["file_handlers", "launchQueue", "desktop"],
+    support: { chrome: S("yes", "102"), safari: S("no"), firefox: S("no") },
+    docs: [
+      { label: "MDN · file_handlers", href: "https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Manifest/Reference/file_handlers" },
+      { label: "MDN · LaunchQueue", href: "https://developer.mozilla.org/en-US/docs/Web/API/LaunchQueue" },
+      { label: "web.dev · File Handling", href: "https://web.dev/articles/file-handling" },
+    ],
+    i18n: {
+      en: {
+        title: "File handling",
+        tagline: "Make your PWA the app that opens .md files.",
+        summary: "file_handlers plus launchQueue.setConsumer() receive the file the user opened.",
+        body: [
+          "A desktop PWA can register for file types in the manifest (`file_handlers` with `action` and `accept`), and the operating system offers it in “Open with…”. The file arrives through `launchQueue.setConsumer()`.",
+          "Each entry is a `FileSystemFileHandle`, so you can read it, edit it and save back in place. Desktop Chromium only; the demo fakes the launch and shows the consumer code.",
+        ],
+      },
+      da: {
+        title: "Fil-håndtering",
+        tagline: "Gør din PWA til appen, der åbner .md-filer.",
+        summary: "file_handlers plus launchQueue.setConsumer() modtager filen, brugeren åbnede.",
+        body: [
+          "En desktop-PWA kan registrere sig til filtyper i manifestet (`file_handlers` med `action` og `accept`), og styresystemet tilbyder den i “Åbn med…”. Filen ankommer gennem `launchQueue.setConsumer()`.",
+          "Hvert element er et `FileSystemFileHandle`, så du kan læse, redigere og gemme tilbage på stedet. Kun desktop-Chromium; demoen simulerer launch og viser consumer-koden.",
+        ],
+      },
+      es: {
+        title: "Manejo de archivos",
+        tagline: "Haz que tu PWA abra los archivos .md.",
+        summary: "file_handlers y launchQueue.setConsumer() reciben el archivo abierto.",
+        body: [
+          "Una PWA de escritorio puede registrarse para tipos de archivo en el manifest (`file_handlers` con `action` y `accept`), y el sistema la ofrece en «Abrir con…». El archivo llega por `launchQueue.setConsumer()`.",
+          "Cada entrada es un `FileSystemFileHandle`, así que puedes leerlo, editarlo y guardarlo en su sitio. Solo Chromium de escritorio; la demo simula el lanzamiento y muestra el código.",
+        ],
+      },
+      ch: {
+        title: "文件处理",
+        tagline: "让你的 PWA 成为打开 .md 的应用。",
+        summary: "file_handlers 加 launchQueue.setConsumer() 接收用户打开的文件。",
+        body: [
+          "桌面 PWA 可以在 manifest 里注册文件类型（`file_handlers`，含 `action` 和 `accept`），系统就会在「打开方式…」里提供它。文件通过 `launchQueue.setConsumer()` 到达。",
+          "每一项都是 `FileSystemFileHandle`，所以可以读取、编辑并就地保存。仅桌面 Chromium；演示模拟启动过程并展示 consumer 代码。",
+        ],
+      },
+    },
+  },
+
+  /* ---------------------------------------------------------------------- */
+  {
+    id: "form-associated",
+    demo: "formAssociated",
+    issueId: "2024-01-11",
+    cat: "ui",
+    tags: ["ElementInternals", "forms", "custom elements"],
+    support: { chrome: S("yes", "77"), safari: S("yes", "16.4"), firefox: S("yes", "93") },
+    docs: [
+      { label: "MDN · ElementInternals", href: "https://developer.mozilla.org/en-US/docs/Web/API/ElementInternals" },
+      { label: "MDN · formAssociated", href: "https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/attachInternals" },
+      { label: "web.dev · More capable form controls", href: "https://web.dev/articles/more-capable-form-controls" },
+    ],
+    i18n: {
+      en: {
+        title: "Form-associated custom elements",
+        tagline: "A web component that FormData actually sees.",
+        summary: "formAssociated and ElementInternals put a custom element inside a real form.",
+        body: [
+          "By default a custom element is invisible to forms: no value, no validation, no reset. `static formAssociated = true` plus `this.attachInternals()` changes that — `setFormValue()`, `setValidity()` and `checkValidity()` all work.",
+          "The demo defines a small rating field and submits it with a native form, so you can see the entry in `FormData` and the browser's own validation.",
+        ],
+      },
+      da: {
+        title: "Formular-tilknyttede custom elements",
+        tagline: "Et web component, som FormData faktisk ser.",
+        summary: "formAssociated og ElementInternals sætter et custom element i en rigtig formular.",
+        body: [
+          "Et custom element er usynligt for formularer: ingen værdi, ingen validering, ingen reset. `static formAssociated = true` plus `this.attachInternals()` ændrer det — `setFormValue()`, `setValidity()` og `checkValidity()` virker.",
+          "Demoen definerer et lille rating-felt og sender det med en native formular, så du ser posten i `FormData` og browserens egen validering.",
+        ],
+      },
+      es: {
+        title: "Custom elements asociados a formularios",
+        tagline: "Un componente que FormData sí ve.",
+        summary: "formAssociated y ElementInternals meten un custom element en un formulario real.",
+        body: [
+          "Por defecto un custom element es invisible para los formularios: sin valor, sin validación, sin reset. `static formAssociated = true` y `this.attachInternals()` lo cambian: `setFormValue()`, `setValidity()` y `checkValidity()` funcionan.",
+          "La demo define un campo de valoración y lo envía con un formulario nativo, para que veas la entrada en `FormData` y la validación del navegador.",
+        ],
+      },
+      ch: {
+        title: "表单关联的自定义元素",
+        tagline: "FormData 真正能看到的 Web Component。",
+        summary: "formAssociated 和 ElementInternals 把自定义元素放进真表单。",
+        body: [
+          "默认情况下自定义元素对表单不可见：没有值、没有校验、不能重置。`static formAssociated = true` 加 `this.attachInternals()` 改变这一点——`setFormValue()`、`setValidity()` 和 `checkValidity()` 都能用。",
+          "演示定义了一个评分字段，用原生表单提交，你能在 `FormData` 里看到它，也能看到浏览器自己的校验提示。",
+        ],
+      },
+    },
+  },
+
+  /* ---------------------------------------------------------------------- */
+  {
+    id: "bottom-sheet",
+    demo: "bottomSheet",
+    issueId: "2024-05-25",
+    cat: "ui",
+    tags: ["<dialog>", "bottom sheet", "animation"],
+    support: { chrome: S("yes", "37"), safari: S("yes", "15.4"), firefox: S("yes", "98") },
+    docs: [
+      { label: "MDN · <dialog>", href: "https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog" },
+      { label: "MDN · @starting-style", href: "https://developer.mozilla.org/en-US/docs/Web/CSS/@starting-style" },
+      { label: "MDN · transition-behavior", href: "https://developer.mozilla.org/en-US/docs/Web/CSS/transition-behavior" },
+    ],
+    i18n: {
+      en: {
+        title: "Bottom sheet with <dialog>",
+        tagline: "A modal that slides up from the bottom.",
+        summary: "showModal(), a bit of CSS and @starting-style — no library.",
+        body: [
+          "A bottom sheet is a dialog anchored to the bottom edge. `<dialog>` gives you the backdrop, focus trapping, Escape and the top layer; the rest is `margin-block-start: auto`, a max height and a transition.",
+          "With `@starting-style` and `transition-behavior: allow-discrete` it animates in and out of `display: none`. The handle is a drag affordance; the dialog stays native.",
+        ],
+      },
+      da: {
+        title: "Bottom sheet med <dialog>",
+        tagline: "En modal, der glider op fra bunden.",
+        summary: "showModal(), lidt CSS og @starting-style — intet bibliotek.",
+        body: [
+          "En bottom sheet er en dialog forankret i underkanten. `<dialog>` giver baggrundsslør, fokusfælde, Escape og top-layer; resten er `margin-block-start: auto`, en max-højde og en transition.",
+          "Med `@starting-style` og `transition-behavior: allow-discrete` animerer den ind og ud af `display: none`. Håndtaget er en træk-affordance; dialogen forbliver native.",
+        ],
+      },
+      es: {
+        title: "Bottom sheet con <dialog>",
+        tagline: "Un modal que sube desde abajo.",
+        summary: "showModal(), un poco de CSS y @starting-style: sin librería.",
+        body: [
+          "Un bottom sheet es un diálogo anclado al borde inferior. `<dialog>` te da el fondo, la trampa de foco, Escape y la capa superior; el resto es `margin-block-start: auto`, una altura máxima y una transición.",
+          "Con `@starting-style` y `transition-behavior: allow-discrete` anima al entrar y salir de `display: none`. El asa es un detalle de arrastre; el diálogo sigue siendo nativo.",
+        ],
+      },
+      ch: {
+        title: "用 <dialog> 做底部弹层",
+        tagline: "从底部滑上来的模态。",
+        summary: "showModal() 加一点 CSS 和 @starting-style——不用库。",
+        body: [
+          "底部弹层就是锚定在底边的对话框。`<dialog>` 提供遮罩、焦点陷阱、Esc 和顶层；其余只是 `margin-block-start: auto`、最大高度和过渡。",
+          "配合 `@starting-style` 和 `transition-behavior: allow-discrete`，它能在 `display: none` 之间动画进出。把手只是拖动提示，对话框仍是原生的。",
+        ],
+      },
+    },
+  },
+
+  /* ---------------------------------------------------------------------- */
+  {
+    id: "details-accordion",
+    demo: "detailsAccordion",
+    issueId: "2024-06-18",
+    cat: "css",
+    tags: ["<details>", "::details-content", "interpolate-size"],
+    support: { chrome: S("yes", "131"), safari: S("part", "18.4"), firefox: S("no") },
+    docs: [
+      { label: "MDN · ::details-content", href: "https://developer.mozilla.org/en-US/docs/Web/CSS/::details-content" },
+      { label: "MDN · interpolate-size", href: "https://developer.mozilla.org/en-US/docs/Web/CSS/interpolate-size" },
+      { label: "MDN · <details name>", href: "https://developer.mozilla.org/en-US/docs/Web/HTML/Element/details" },
+    ],
+    i18n: {
+      en: {
+        title: "Animated <details> accordion",
+        tagline: "A disclosure widget that opens smoothly, in CSS.",
+        summary: "::details-content, interpolate-size and allow-discrete make it animatable.",
+        body: [
+          "`<details>` is the most robust accordion there is: keyboard support, find-in-page, works without JavaScript. What it never had was an opening animation — until `::details-content` became styleable.",
+          "With `interpolate-size: allow-keywords` on the root and a transition on `block-size`, the panel slides open. The `name` attribute makes a group behave like an accordion: opening one closes the others.",
+        ],
+      },
+      da: {
+        title: "Animeret <details>-accordion",
+        tagline: "Et disclosure-element, der åbner blødt — i CSS.",
+        summary: "::details-content, interpolate-size og allow-discrete gør det animerbart.",
+        body: [
+          "`<details>` er den mest robuste accordion: tastatur, find-på-siden og virker uden JavaScript. Det, den aldrig havde, var en åbningsanimation — indtil `::details-content` blev stylebar.",
+          "Med `interpolate-size: allow-keywords` på root og en transition på `block-size` glider panelet op. `name`-attributten gør en gruppe til en accordion: åbner du én, lukkes de andre.",
+        ],
+      },
+      es: {
+        title: "Acordeón animado con <details>",
+        tagline: "Un disclosure que se abre suave, en CSS.",
+        summary: "::details-content, interpolate-size y allow-discrete lo hacen animable.",
+        body: [
+          "`<details>` es el acordeón más robusto: teclado, buscar en la página, funciona sin JavaScript. Lo que nunca tuvo fue animación de apertura, hasta que `::details-content` se pudo estilizar.",
+          "Con `interpolate-size: allow-keywords` en la raíz y una transición en `block-size`, el panel se desliza. El atributo `name` hace que abrir uno cierre los demás.",
+        ],
+      },
+      ch: {
+        title: "可动画的 <details> 折叠面板",
+        tagline: "用 CSS 平滑展开的 disclosure。",
+        summary: "::details-content、interpolate-size 和 allow-discrete 让它可动画。",
+        body: [
+          "`<details>` 是最稳的折叠面板：键盘可用、页内查找、无 JavaScript 也能工作。它一直没有展开动画——直到 `::details-content` 可以写样式。",
+          "在根上设 `interpolate-size: allow-keywords`，再给 `block-size` 一个过渡，面板就会滑开。`name` 属性让一组变成手风琴：开一个，其他自动关。",
+        ],
+      },
+    },
+  },
+
+  /* ---------------------------------------------------------------------- */
+  {
+    id: "page-lifecycle",
+    demo: "pageLifecycle",
+    issueId: "2024-10-18",
+    cat: "platform",
+    tags: ["bfcache", "freeze", "visibilitychange"],
+    support: ALL,
+    docs: [
+      { label: "web.dev · Page Lifecycle", href: "https://web.dev/articles/page-lifecycle-api" },
+      { label: "MDN · Page Lifecycle API", href: "https://developer.mozilla.org/en-US/docs/Web/API/Page_Lifecycle_API" },
+      { label: "MDN · Window.pageshow", href: "https://developer.mozilla.org/en-US/docs/Web/API/Window/pageshow_event" },
+    ],
+    i18n: {
+      en: {
+        title: "Page lifecycle events",
+        tagline: "Know when the browser puts your page on ice.",
+        summary: "pageshow, pagehide, freeze and resume — and what bfcache does to them.",
+        body: [
+          "A page does not simply load and unload. It can be hidden, frozen, put in the back/forward cache and resumed later, sometimes without ever running `unload`. `visibilitychange`, `pageshow`/`pagehide` and `freeze`/`resume` tell you which happened.",
+          "Use `event.persisted` to detect a bfcache restore, stop timers on `pagehide`, and never assume `DOMContentLoaded` runs again. The demo logs real events and can simulate a freeze.",
+        ],
+      },
+      da: {
+        title: "Sidens livscyklus-events",
+        tagline: "Vid, hvornår browseren lægger din side på is.",
+        summary: "pageshow, pagehide, freeze og resume — og hvad bfcache gør ved dem.",
+        body: [
+          "En side loader og aflaster ikke bare. Den kan blive skjult, frosset, lagt i back/forward-cachen og genoptaget senere, nogle gange uden at `unload` nogensinde kører. `visibilitychange`, `pageshow`/`pagehide` og `freeze`/`resume` fortæller, hvad der skete.",
+          "Brug `event.persisted` til at opdage en bfcache-genoptagelse, stop timere på `pagehide`, og antag aldrig at `DOMContentLoaded` kører igen. Demoen logger rigtige events og kan simulere en freeze.",
+        ],
+      },
+      es: {
+        title: "Eventos del ciclo de vida",
+        tagline: "Sabe cuándo el navegador congela tu página.",
+        summary: "pageshow, pagehide, freeze y resume, y lo que bfcache hace con ellos.",
+        body: [
+          "Una página no solo carga y descarga. Puede ocultarse, congelarse, ir al caché de atrás/adelante y reanudarse después, a veces sin ejecutar `unload`. `visibilitychange`, `pageshow`/`pagehide` y `freeze`/`resume` dicen qué pasó.",
+          "Usa `event.persisted` para detectar una restauración de bfcache, para los timers en `pagehide` y nunca asumas que `DOMContentLoaded` vuelve a correr. La demo registra eventos reales y simula un freeze.",
+        ],
+      },
+      ch: {
+        title: "页面生命周期事件",
+        tagline: "知道浏览器什么时候把你的页面冻起来。",
+        summary: "pageshow、pagehide、freeze 和 resume——以及 bfcache 对它们的影响。",
+        body: [
+          "页面不是简单地加载和卸载。它可能被隐藏、冻结、放进前进后退缓存，之后再恢复，有时 `unload` 根本不会执行。`visibilitychange`、`pageshow`/`pagehide` 和 `freeze`/`resume` 会告诉你发生了什么。",
+          "用 `event.persisted` 判断 bfcache 恢复，在 `pagehide` 里停掉定时器，并且永远不要假设 `DOMContentLoaded` 会再跑一次。演示会记录真实事件，也能模拟冻结。",
+        ],
+      },
+    },
+  },
+
+  /* ---------------------------------------------------------------------- */
+  {
+    id: "mpa-transitions",
+    demo: "mpaTransitions",
+    issueId: "2024-06-28",
+    cat: "css",
+    tags: ["@view-transition", "MPA", "navigation"],
+    support: { chrome: S("yes", "126"), safari: S("yes", "18.2"), firefox: S("part") },
+    docs: [
+      { label: "MDN · @view-transition", href: "https://developer.mozilla.org/en-US/docs/Web/CSS/@view-transition" },
+      { label: "Chrome for Developers · Cross-document", href: "https://developer.chrome.com/blog/view-transitions-update" },
+      { label: "web.dev · Multi-page view transitions", href: "https://web.dev/articles/view-transitions" },
+    ],
+    i18n: {
+      en: {
+        title: "Cross-document view transitions",
+        tagline: "Animate a real page navigation, with three lines of CSS.",
+        summary: "@view-transition { navigation: auto } in both documents is all it takes.",
+        body: [
+          "Same-document transitions need JavaScript; cross-document ones do not. Add `@view-transition { navigation: auto }` to both documents, give matching elements the same `view-transition-name`, and the browser animates across a normal navigation.",
+          "Chrome and Safari support it; Firefox is working on it. The demo puts the two documents side by side and shows the CSS both need.",
+        ],
+      },
+      da: {
+        title: "View transitions på tværs af dokumenter",
+        tagline: "Animer en rigtig sidenavigation med tre linjer CSS.",
+        summary: "@view-transition { navigation: auto } i begge dokumenter er nok.",
+        body: [
+          "Transitions i samme dokument kræver JavaScript; på tværs af dokumenter gør de ikke. Sæt `@view-transition { navigation: auto }` i begge dokumenter, giv matchende elementer samme `view-transition-name`, og browseren animerer over en normal navigation.",
+          "Chrome og Safari understøtter det; Firefox arbejder på det. Demoen stiller de to dokumenter side om side og viser CSS'en, begge skal bruge.",
+        ],
+      },
+      es: {
+        title: "View transitions entre documentos",
+        tagline: "Anima una navegación real con tres líneas de CSS.",
+        summary: "@view-transition { navigation: auto } en ambos documentos es todo.",
+        body: [
+          "Las transiciones en el mismo documento necesitan JavaScript; las de entre documentos no. Añade `@view-transition { navigation: auto }` a ambos, da el mismo `view-transition-name` a los elementos equivalentes y el navegador anima una navegación normal.",
+          "Chrome y Safari lo admiten; Firefox trabaja en ello. La demo pone los dos documentos lado a lado y muestra el CSS que ambos necesitan.",
+        ],
+      },
+      ch: {
+        title: "跨文档视图过渡",
+        tagline: "三行 CSS 让真实页面跳转也有动画。",
+        summary: "两个文档里都写 @view-transition { navigation: auto } 就够了。",
+        body: [
+          "同文档过渡需要 JavaScript；跨文档不需要。在两个文档里都加上 `@view-transition { navigation: auto }`，给对应的元素相同的 `view-transition-name`，浏览器就会在普通导航上做动画。",
+          "Chrome 和 Safari 支持，Firefox 在做。演示把两个文档并排放，展示双方都需要的 CSS。",
+        ],
+      },
+    },
+  },
+
+  /* ---------------------------------------------------------------------- */
+  {
+    id: "splash-screens",
+    demo: "splash",
+    issueId: "2025-06-26",
+    cat: "platform",
+    tags: ["iOS", "splash", "manifest"],
+    support: { platform: "iOS · link" },
+    docs: [
+      { label: "Apple · Configuring web applications", href: "https://developer.apple.com/library/archive/documentation/AppleApplications/Reference/SafariWebContent/ConfiguringWebApplications/ConfiguringWebApplications.html" },
+      { label: "web.dev · Splash screens", href: "https://web.dev/articles/splash-screen" },
+      { label: "Modern Web Weekly #57", href: "https://modernwebweekly.substack.com/p/modern-web-weekly-57" },
+    ],
+    i18n: {
+      en: {
+        title: "iOS splash screens",
+        tagline: "Stop the white flash before your PWA boots.",
+        summary: "Generate apple-touch-startup-image links for every iPhone and iPad size.",
+        body: [
+          "On iOS the startup image is not in the manifest: you add a `<link rel=\"apple-touch-startup-image\">` per device size, with a media query matching its resolution. Miss one and that device flashes white.",
+          "The demo generates the full set from a colour, a name and an icon, and previews the boot screen. Match your app's first paint and the transition disappears.",
+        ],
+      },
+      da: {
+        title: "iOS-splashskærme",
+        tagline: "Slut med det hvide blink, før din PWA starter.",
+        summary: "Generér apple-touch-startup-image-links til hver iPhone- og iPad-størrelse.",
+        body: [
+          "På iOS ligger startbilledet ikke i manifestet: du tilføjer et `<link rel=\"apple-touch-startup-image\">` pr. enhedsstørrelse med et media query, der matcher opløsningen. Mangler ét, blinker den enhed hvidt.",
+          "Demoen genererer hele sættet ud fra en farve, et navn og et ikon og viser boot-skærmen. Matcher du appens første paint, forsvinder overgangen.",
+        ],
+      },
+      es: {
+        title: "Pantallas de inicio en iOS",
+        tagline: "Adiós al destello blanco antes de arrancar.",
+        summary: "Genera enlaces apple-touch-startup-image para cada tamaño de iPhone y iPad.",
+        body: [
+          "En iOS la imagen de inicio no va en el manifest: añades un `<link rel=\"apple-touch-startup-image\">` por tamaño de dispositivo, con una media query que case con su resolución. Si falta uno, ese dispositivo parpadea en blanco.",
+          "La demo genera el juego completo desde un color, un nombre y un icono, y previsualiza la pantalla de arranque. Si coincide con el primer pintado, la transición desaparece.",
+        ],
+      },
+      ch: {
+        title: "iOS 启动图",
+        tagline: "别让 PWA 启动前闪一下白屏。",
+        summary: "为每种 iPhone 和 iPad 尺寸生成 apple-touch-startup-image 链接。",
+        body: [
+          "在 iOS 上启动图不在 manifest 里：你要为每种设备尺寸加一个 `<link rel=\"apple-touch-startup-image\">`，配上对应分辨率的 media query。漏掉一个，那台设备就会白闪。",
+          "演示用颜色、名称和图标生成整套链接，并预览启动画面。让它和应用首屏一致，过渡就消失了。",
+        ],
+      },
+    },
+  },
 ];
 
-export const CATEGORIES = ["share", "css", "device", "pwa", "stream", "platform"];
+export const CATEGORIES = ["share", "css", "device", "ui", "pwa", "stream", "platform"];
 
 export const featureById = (id) => FEATURES.find((f) => f.id === id);
-export const issueByNumber = (n) => ISSUES.find((i) => i.n === n);
+export const issueById = (id) => ISSUES.find((i) => i.id === id);
 
 export function textFor(feature, lang) {
   return feature.i18n[lang] || feature.i18n.en;
 }
 
-export function featuresByIssue(n) {
-  return FEATURES.filter((f) => f.issue === n || f.moreIssues?.includes(n));
+export function featuresByIssue(id) {
+  return FEATURES.filter((f) => f.issueId === id || f.moreIssueIds?.includes(id));
 }

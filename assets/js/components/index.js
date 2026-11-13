@@ -15,6 +15,26 @@ import "./demos/ios-statusbar.js";
 import "./demos/hint-popover.js";
 import "./demos/attr-css.js";
 import "./demos/window-controls.js";
+import "./demos/badging.js";
+import "./demos/link-capture.js";
+import "./demos/file-system.js";
+import "./demos/pip.js";
+import "./demos/crypto.js";
+import "./demos/base-select.js";
+import "./demos/web-install.js";
+import "./demos/install-element.js";
+import "./demos/compression.js";
+import "./demos/interactive-widget.js";
+import "./demos/declarative-push.js";
+import "./demos/view-transitions.js";
+import "./demos/css-functions.js";
+import "./demos/file-handling.js";
+import "./demos/form-associated.js";
+import "./demos/bottom-sheet.js";
+import "./demos/details-accordion.js";
+import "./demos/page-lifecycle.js";
+import "./demos/mpa-transitions.js";
+import "./demos/splash.js";
 
 import "./theme-toggle.js";
 import "./lang-switch.js";
@@ -36,6 +56,26 @@ export const DEMO_TAGS = {
   hintPopover: "mww-hint-popover",
   attrCss: "mww-attr-css",
   wco: "mww-window-controls",
+  badging: "mww-badging",
+  linkCapture: "mww-link-capture",
+  fileSystem: "mww-file-system",
+  pip: "mww-pip",
+  crypto: "mww-crypto",
+  baseSelect: "mww-base-select",
+  webInstall: "mww-web-install",
+  installElement: "mww-install-element",
+  compression: "mww-compression",
+  interactiveWidget: "mww-interactive-widget",
+  declarativePush: "mww-declarative-push",
+  viewTransitions: "mww-view-transitions",
+  cssFunctions: "mww-css-functions",
+  fileHandling: "mww-file-handling",
+  formAssociated: "mww-form-associated",
+  bottomSheet: "mww-bottom-sheet",
+  detailsAccordion: "mww-details-accordion",
+  pageLifecycle: "mww-page-lifecycle",
+  mpaTransitions: "mww-mpa-transitions",
+  splash: "mww-splash",
 };
 
 export function tagFor(demoId) {

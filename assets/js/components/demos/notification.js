@@ -159,6 +159,7 @@ const STR = {
 
 export class NotificationDemo extends DemoElement {
   static demo = "notification";
+  static prefix = "nt";
   static defaults = {
     title: "Your report is ready",
     body: "Q3 is 12% ahead of plan. Tap to open the dashboard.",
@@ -253,7 +254,7 @@ export class NotificationDemo extends DemoElement {
             <span data-dest>…</span>
           </div>
           <div class="badge" data-agent data-tone="warn">${esc(this.s("swAsleep"))}</div>
-          <div class="log" data-log></div>
+          <div class="log" data-log role="log"></div>
         </div>
       </div>`;
   }
