@@ -1,0 +1,11 @@
+# macOS
+.DS_Store
+
+# local servers / logs
+*.log
+.venv/
+__pycache__/
+
+# editors
+.vscode/
+.idea/

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Feature Lab — Modern Web Weekly</title>
+<meta name="description" content="Twelve new web features from the last eight issues of Modern Web Weekly — explained, and playable in your own browser. Vanilla JS, container queries, zero build.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0a0b0d">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230a0b0d'/><rect x='8' y='17' width='4' height='8' rx='1' fill='%23c9ff4a'/><rect x='14' y='12' width='4' height='13' rx='1' fill='%23c9ff4a'/><rect x='20' y='7' width='4' height='18' rx='1' fill='%23f3f1ea'/></svg>">
+<script>
+  // Theme is query-string state; resolve it before the first paint.
+  document.documentElement.dataset.theme =
+    new URLSearchParams(location.search).get("theme") === "light" ? "light" : "dark";
+</script>
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<script type="module" src="assets/js/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="a11y.skip">Skip to content</a>
+
+<div class="bg-wash" aria-hidden="true">
+  <span class="wash wash-a"></span>
+  <span class="wash wash-b"></span>
+  <span class="wash wash-c"></span>
+</div>
+<div class="bg-grid" aria-hidden="true"></div>
+
+<header class="masthead" id="masthead">
+  <div class="wrap masthead-inner">
+    <a class="brand" href="#/" aria-label="Feature Lab">
+      <span class="brand-mark" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </span>
+      <span class="brand-text">
+        <strong data-i18n="brand">Feature Lab</strong>
+        <span data-i18n="brandSub">Modern Web Weekly</span>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="Main" id="nav">
+      <a class="nav-link" href="#/" data-i18n="nav.features">Features</a>
+      <a class="nav-link" href="#/sources" data-i18n="nav.sources">Sources</a>
+      <a class="nav-link" href="#/about" data-i18n="nav.about">About</a>
+    </nav>
+
+    <mww-theme-toggle id="themetoggle"></mww-theme-toggle>
+    <mww-lang-switch id="langswitch"></mww-lang-switch>
+  </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
+<main id="main" tabindex="-1">
+  <div class="wrap boot" id="boot">
+    <p class="mono">Loading features…</p>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark small" aria-hidden="true"><span></span><span></span><span></span></span>
+      <div>
+        <strong data-i18n="brand">Feature Lab</strong>
+        <p data-i18n="footer.tagline">A playground built on the last eight issues of Modern Web Weekly.</p>
+      </div>
+    </div>
+    <div class="footer-meta">
+      <p class="mono" data-i18n="footer.built">Vanilla JS · Container queries · CSS custom properties</p>
+      <p class="mono" data-i18n="footer.frameworks">No frameworks. No build step. One HTML file at heart.</p>
+      <p class="mono">
+        <a href="https://modernwebweekly.substack.com/archive" target="_blank" rel="noopener">modernwebweekly.substack.com →</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript>
+  <div class="wrap" style="padding-block:4rem">
+    <h1>Feature Lab</h1>
+    <p>This site runs its demos with JavaScript — please enable it to try the features.</p>
+  </div>
+</noscript>
+</body>
+</html>
