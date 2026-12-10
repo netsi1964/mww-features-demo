@@ -5,7 +5,7 @@
 
 import { initLang, getLang, setLang, t, translateStatic } from "./i18n.js";
 import { applyTheme, readTheme } from "./theme.js";
-import { FEATURES, ISSUES, CATEGORIES, featureById, textFor, featuresByIssue } from "./data.js";
+import { FEATURES, ISSUES, CATEGORIES, featureById, issueById, textFor, featuresByIssue } from "./data.js";
 import { esc, debounce, formatDate } from "./util.js";
 import { onUrlChange, readParam, writeParams } from "./query.js";
 import { DEMO_TAGS } from "./components/index.js";
@@ -17,10 +17,96 @@ translateStatic();
 const main = document.getElementById("main");
 const ORDER = FEATURES.map((f) => f.id);
 const initialCat = readParam("cat");
+const SORT_KEYS = ["date", "title", "category"];
 const state = {
   filter: CATEGORIES.includes(initialCat) ? initialCat : "all",
   query: readParam("q") || "",
+  sort: parseSort(readParam("sort")),
 };
+
+/** "date:desc,title:asc" → [{key, dir}], first entry wins on duplicates. */
+function parseSort(raw) {
+  if (!raw) return [];
+  const seen = new Set();
+  return String(raw)
+    .split(",")
+    .map((part) => {
+      const [key, dir] = part.split(":");
+      if (!SORT_KEYS.includes(key) || seen.has(key)) return null;
+      seen.add(key);
+      return { key, dir: dir === "desc" ? "desc" : "asc" };
+    })
+    .filter(Boolean)
+    .slice(0, SORT_KEYS.length);
+}
+
+function sortState(key) {
+  const i = state.sort.findIndex((entry) => entry.key === key);
+  return i === -1 ? { dir: "", rank: 0 } : { dir: state.sort[i].dir, rank: i + 1 };
+}
+
+const dateOf = (feature) => issueById(feature.issueId)?.date || "";
+const sortTitle = (feature) =>
+  textFor(feature, getLang()).title.replace(/^[^\p{L}\p{N}]+/u, "");
+
+function sortList(list) {
+  if (!state.sort.length) return list;
+  const collator = new Intl.Collator(getLang() === "ch" ? "zh-Hans" : getLang(), {
+    sensitivity: "base",
+    numeric: true,
+  });
+  return [...list].sort((a, b) => {
+    for (const { key, dir } of state.sort) {
+      let diff = 0;
+      if (key === "date") diff = dateOf(a).localeCompare(dateOf(b));
+      else if (key === "title") diff = collator.compare(sortTitle(a), sortTitle(b));
+      else if (key === "category") diff = collator.compare(catLabel(a.cat), catLabel(b.cat));
+      if (diff) return dir === "desc" ? -diff : diff;
+    }
+    return ORDER.indexOf(a.id) - ORDER.indexOf(b.id);
+  });
+}
+
+function cycleSort(key) {
+  const i = state.sort.findIndex((entry) => entry.key === key);
+  if (i === -1) state.sort.push({ key, dir: "asc" });
+  else if (state.sort[i].dir === "asc") state.sort[i] = { key, dir: "desc" };
+  else state.sort.splice(i, 1);
+  writeParams(
+    { sort: state.sort.length ? state.sort.map((entry) => `${entry.key}:${entry.dir}`).join(",") : null },
+    { immediate: true }
+  );
+  renderGrid();
+}
+
+function sortChip(key) {
+  const { dir, rank } = sortState(key);
+  return `<button class="sort-chip" type="button" data-sort="${key}" data-dir="${dir}">
+    <span>${esc(t(`sort.${key}`))}</span>
+    <span class="rank" ${dir ? "" : "hidden"}>${rank || ""}</span>
+    <span class="arrow" aria-hidden="true">${dir === "asc" ? "↑" : dir === "desc" ? "↓" : "↕"}</span>
+  </button>`;
+}
+
+function paintSort() {
+  document.querySelectorAll("[data-sort]").forEach((chip) => {
+    const key = chip.dataset.sort;
+    const { dir, rank } = sortState(key);
+    chip.dataset.dir = dir;
+    const stateText = dir ? t(dir === "asc" ? "sort.asc" : "sort.desc") : t("sort.none");
+    chip.setAttribute("aria-label", `${t(`sort.${key}`)} — ${stateText}. ${t("sort.hint")}`);
+    chip.title = t("sort.hint");
+    const rankEl = chip.querySelector(".rank");
+    if (rankEl) {
+      rankEl.textContent = rank ? String(rank) : "";
+      rankEl.hidden = !dir;
+    }
+    const arrow = chip.querySelector(".arrow");
+    if (arrow) arrow.textContent = dir === "asc" ? "↑" : dir === "desc" ? "↓" : "↕";
+  });
+  const clear = document.querySelector("[data-sort-clear]");
+  if (clear) clear.hidden = state.sort.length === 0;
+}
 
 /* ---------- small helpers ------------------------------------------------ */
 
@@ -144,6 +230,12 @@ function renderHome(route) {
             `<button class="chip" type="button" data-cat="${cat}" aria-pressed="${state.filter === cat}">${esc(catLabel(cat))}</button>`
         ).join("")}
       </div>
+      <div class="sortbar" role="group" aria-label="${esc(t("sort.label"))}">
+        <span class="sort-label">${esc(t("sort.label"))}</span>
+        ${SORT_KEYS.map(sortChip).join("")}
+        <button class="sort-clear" type="button" data-sort-clear hidden>${esc(t("sort.clear"))}</button>
+      </div>
+
       <div class="toolbar-meta">
         <span data-count></span>
         <button type="button" data-clear>${esc(t("toolbar.clear"))}</button>
@@ -222,7 +314,7 @@ function matches(feature) {
 function renderGrid() {
   const grid = document.getElementById("grid");
   if (!grid) return;
-  const list = FEATURES.filter(matches);
+  const list = sortList(FEATURES.filter(matches));
   grid.replaceChildren();
 
   list.forEach((feature) => {
@@ -251,6 +343,7 @@ function renderGrid() {
   document.querySelectorAll(".chip").forEach((chip) =>
     chip.setAttribute("aria-pressed", String(chip.dataset.cat === state.filter))
   );
+  paintSort();
 }
 
 function bindToolbar() {
@@ -272,6 +365,16 @@ function bindToolbar() {
       writeParams({ cat: state.filter === "all" ? null : state.filter }, { immediate: true });
       renderGrid();
     });
+  });
+
+  document.querySelectorAll("[data-sort]").forEach((chip) => {
+    chip.addEventListener("click", () => cycleSort(chip.dataset.sort));
+  });
+
+  document.querySelector("[data-sort-clear]")?.addEventListener("click", () => {
+    state.sort = [];
+    writeParams({ sort: null }, { immediate: true });
+    renderGrid();
   });
 
   document.querySelector("[data-clear]")?.addEventListener("click", () => {
@@ -438,9 +541,12 @@ function syncFromUrl() {
   const cat = readParam("cat");
   const q = readParam("q") || "";
   const filter = CATEGORIES.includes(cat) ? cat : "all";
-  if (filter !== state.filter || q !== state.query) {
+  const sort = parseSort(readParam("sort"));
+  const sortChanged = JSON.stringify(sort) !== JSON.stringify(state.sort);
+  if (filter !== state.filter || q !== state.query || sortChanged) {
     state.filter = filter;
     state.query = q;
+    state.sort = sort;
     const input = document.getElementById("search");
     if (input) input.value = q;
     if (document.getElementById("grid")) renderGrid();

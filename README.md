@@ -118,11 +118,16 @@ Alt, hvad du kan ændre på en side, står i query-stringen — ikke i localStor
 | `?theme=light` | tema (`light`/`dark`) |
 | `?q=clipboard` | søgning på forsiden |
 | `?cat=css` | kategori-filter |
+| `?sort=date:desc,title:asc` | sortering, flere nøgler i prioriteret rækkefølge |
 | `?dt.size=180` | én demo-indstilling, prefikset pr. demo |
 | `#/f/web-crypto/lab` | feature + hop direkte til laboratoriet |
 
+Sorterings-chips på forsiden cykler **fra → stigende → faldende** ved klik.
+Flere chips kan være aktive samtidig; tallet viser prioriteten, og rækkefølgen
+gemmes i `?sort=`.
+
 Det betyder, at et link som
-`?lang=da&theme=light&cat=css&cf.value=72#/f/css-functions/lab`
+`?lang=da&theme=light&cat=css&sort=date:desc&cf.value=72#/f/css-functions/lab`
 åbner præcis den tilstand, du kiggede på. `history.replaceState` bruges, så
 slideren ikke fylder historikken; back/forward gendanner stadig alt.
 
