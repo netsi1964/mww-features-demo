@@ -35,6 +35,16 @@ import "./demos/details-accordion.js";
 import "./demos/page-lifecycle.js";
 import "./demos/mpa-transitions.js";
 import "./demos/splash.js";
+import "./demos/anchor-positioning.js";
+import "./demos/element-capture.js";
+import "./demos/declarative-shadow-dom.js";
+import "./demos/captured-surface.js";
+import "./demos/view-transition-pseudo.js";
+import "./demos/scroll-driven.js";
+import "./demos/speculation-rules.js";
+import "./demos/web-share.js";
+import "./demos/contact-picker.js";
+import "./demos/background-sync.js";
 
 import "./theme-toggle.js";
 import "./lang-switch.js";
@@ -76,6 +86,16 @@ export const DEMO_TAGS = {
   pageLifecycle: "mww-page-lifecycle",
   mpaTransitions: "mww-mpa-transitions",
   splash: "mww-splash",
+  anchorPositioning: "mww-anchor-positioning",
+  elementCapture: "mww-element-capture",
+  declarativeShadowDom: "mww-declarative-shadow-dom",
+  capturedSurface: "mww-captured-surface",
+  viewTransitionPseudo: "mww-view-transition-pseudo",
+  scrollDriven: "mww-scroll-driven",
+  speculationRules: "mww-speculation-rules",
+  webShare: "mww-web-share",
+  contactPicker: "mww-contact-picker",
+  backgroundSync: "mww-background-sync",
 };
 
 export function tagFor(demoId) {

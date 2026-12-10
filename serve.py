@@ -32,7 +32,12 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         sys.stderr.write("%s - %s\n" % (self.address_string(), fmt % args))
 
 
-with socketserver.TCPServer(("", PORT), Handler) as httpd:
+class Server(socketserver.ThreadingTCPServer):
+    allow_reuse_address = True
+    daemon_threads = True
+
+
+with Server(("", PORT), Handler) as httpd:
     print(f"Feature Lab → http://localhost:{PORT}")
     try:
         httpd.serve_forever()

@@ -573,6 +573,11 @@ main {
   }
 }
 
+/* View-transition groups share one duration knob (set by the labs). */
+::view-transition-group(*) {
+  animation-duration: var(--vt-duration, 420ms);
+}
+
 /* Light-theme atmosphere tweaks */
 :root[data-theme="light"] .wash {
   opacity: 0.34;

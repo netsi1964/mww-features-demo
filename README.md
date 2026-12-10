@@ -2,7 +2,7 @@
 
 Et interaktivt laboratorium bygget på [Modern Web Weekly](https://modernwebweekly.substack.com/archive).
 
-**32 features · 30 udgaver · 4 sprog · ingen frameworks · intet build**
+**42 features · 40 udgaver · 4 sprog · ingen frameworks · intet build**
 
 - **Live:** https://netsi1964.github.io/mww-features-demo/
 - **Papir:** https://netsi1964.github.io/mww-features-demo/?theme=light
@@ -43,6 +43,9 @@ genindlæse. Alt er statiske filer — der er intet at installere og intet at by
 | CSS if(), @function and progress() | `<mww-css-functions>` | 28 Mar 2025 |
 | Animated <details> accordion | `<mww-details-accordion>` | 18 Jun 2024 |
 | Cross-document view transitions | `<mww-mpa-transitions>` | 28 Jun 2024 |
+| Anchor positioning | `<mww-anchor-positioning>` | 10 Mar 2025 |
+| The view transition pseudo tree | `<mww-view-transition-pseudo>` | 1 Feb 2024 |
+| Scroll-driven animations | `<mww-scroll-driven>` | 22 Dec 2023 |
 
 ### Device APIs
 
@@ -54,6 +57,10 @@ genindlæse. Alt er statiske filer — der er intet at installere og intet at by
 | Document Picture-in-Picture | `<mww-pip>` | 21 May 2026 |
 | Web Crypto encryption | `<mww-crypto>` | 7 May 2026 |
 | Compression Streams | `<mww-compression>` | 5 Feb 2026 |
+| Element Capture | `<mww-element-capture>` | 6 Dec 2024 |
+| Captured Surface Control | `<mww-captured-surface>` | 9 Jul 2024 |
+| Web Share | `<mww-web-share>` | 8 Oct 2024 |
+| Contact Picker | `<mww-contact-picker>` | 28 Nov 2024 |
 
 ### UI & components
 
@@ -61,6 +68,7 @@ genindlæse. Alt er statiske filer — der er intet at installere og intet at by
 |---|---|---|
 | Form-associated custom elements | `<mww-form-associated>` | 11 Jan 2024 |
 | Bottom sheet with <dialog> | `<mww-bottom-sheet>` | 25 May 2024 |
+| Declarative Shadow DOM | `<mww-declarative-shadow-dom>` | 6 Nov 2024 |
 
 ### PWA & platform
 
@@ -74,15 +82,22 @@ genindlæse. Alt er statiske filer — der er intet at installere og intet at by
 | App badging | `<mww-badging>` | 2 Jul 2026 |
 | Link capturing | `<mww-link-capture>` | 24 Jul 2026 |
 | Web Install API | `<mww-web-install>` | 21 Nov 2025 |
-| A declarative install element | `<mww-install-element>` | 19 Feb 2026 |
+| A declarative install element | `<mww-install-element>` | 2 Dec 2026 |
 | Declarative Web Push | `<mww-declarative-push>` | 23 May 2025 |
 | File handling | `<mww-file-handling>` | 8 Mar 2024 |
+| Background Sync | `<mww-background-sync>` | 14 Sept 2023 |
 
-### Streaming
+### Streaming HTML
 
 | Feature | Demo | Source |
 |---|---|---|
 | Out-of-order streaming HTML | `<mww-patching>` | 4 Nov 2026 |
+
+### Performance
+
+| Feature | Demo | Source |
+|---|---|---|
+| Speculation Rules | `<mww-speculation-rules>` | 18 Apr 2025 |
 
 ### Platform quirks
 
@@ -126,7 +141,7 @@ assets/
     i18n.js           fire sprog, t(), <html lang>
     query.js          læser/skriver URL-state
     theme.js          tema fra query-string
-    data.js           30 udgaver + 32 features med al tekst
+    data.js           40 udgaver + 42 features med al tekst
     support-data.js   genereret browser-support (MDN BCD)
     util.js           DOM-helpers, syntax highlight, capability probes
     components/
@@ -136,7 +151,7 @@ assets/
       lang-switch.js  <mww-lang-switch>
       theme-toggle.js <mww-theme-toggle>
       support.js      <mww-support>
-      demos/*.js      32 custom elements
+      demos/*.js      42 custom elements
 ```
 
 ### Custom elements
@@ -190,17 +205,17 @@ deklarative install-element), har manuelle, daterede oplysninger i scriptet.
 - **Provider:** [OpenRouter](https://openrouter.ai).
 - **Model:** `deepseek/deepseek-v4.1-flash-1017` (DeepSeek V4.1 Flash 1017).
 - **Pris:** $0,15/M input-tokens, $0,60/M output-tokens, $0,003/M cache-læsning.
-- **Estimeret forbrug:** ~350k input- og ~150k output-tokens for begge runder.
-- **Estimeret pris:** **≈ $0,15** (0,10–0,20 $) — ikke en faktura, men et regnestykke
+- **Estimeret forbrug:** ~450k input- og ~190k output-tokens for alle tre runder.
+- **Estimeret pris:** **≈ $0,18** (0,12–0,25 $) — ikke en faktura, men et regnestykke
   ud fra tokens og ovenstående priser.
-- **Tid:** **≈ 3 timer** wall-clock fordelt på arkitektur (~25 min), research af
-  30 udgaver (~30 min), 32 demoer (~90 min), a11y/tema (~25 min), test/deploy (~20 min).
+- **Tid:** **≈ 4 timer** wall-clock fordelt på arkitektur (~25 min), research af
+  40 udgaver (~45 min), 42 demoer (~140 min), a11y/tema (~25 min), test/deploy (~25 min).
 - **Mennesket:** rammer, valg af features, tema-toggle, 20-ugers-spørgsmålet og
   den afsluttende gennemlæsning.
 
 ## Kilder og forbehold
 
-De 30 udgaver spænder fra 11. januar 2024 til 11. november 2026. Udgaver efter
+De 40 udgaver spænder fra 14. september 2023 til 10. december 2026. Udgaver efter
 juli 2026 er offentligt læsbare; ældre udgaver er paywallede, så deres emner er
 taget fra den offentlige titel/teaser og dokumenteret mod MDN, web.dev, W3C/WICG
 og Chrome for Developers. Hver detaljeside linker til den originale udgave.

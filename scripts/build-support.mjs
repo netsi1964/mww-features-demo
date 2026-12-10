@@ -42,6 +42,16 @@ const MAP = {
   "details-accordion": ["css.selectors.details-content"],
   "page-lifecycle": ["api.Window.pageshow_event"],
   "mpa-transitions": ["css.at-rules.view-transition"],
+  "anchor-positioning": ["css.properties.position-area"],
+  "element-capture": ["api.BrowserCaptureMediaStreamTrack.restrictTo"],
+  "declarative-shadow-dom": ["html.elements.template.shadowrootmode"],
+  "captured-surface-control": ["api.CaptureController"],
+  "view-transition-pseudo": ["api.Document.startViewTransition"],
+  "scroll-driven-animations": ["css.properties.animation-timeline"],
+  "speculation-rules": ["html.elements.script.type.speculationrules"],
+  "web-share": ["api.Navigator.share"],
+  "contact-picker": ["api.Navigator.contacts"],
+  "background-sync": ["api.SyncManager"],
 };
 
 /* Features BCD cannot answer, or where the answer needs context. */
@@ -51,13 +61,18 @@ const MANUAL = {
     safari: { state: "part", version: "TP", note: "Technology Preview" },
     firefox: { state: "part", version: "", note: "positive position" },
   },
+  "contact-picker": {
+    chrome: { state: "yes", version: "80", note: "Android" },
+    safari: { state: "no", version: "" },
+    firefox: { state: "no", version: "" },
+  },
   "interactive-widget": {
     chrome: { state: "yes", version: "108", note: "Android" },
     safari: { state: "yes", version: "27.3" },
     firefox: { state: "yes", version: "133", note: "Android" },
   },
   "install-element": {
-    chrome: { state: "part", version: "", note: "proposal" },
+    chrome: { state: "yes", version: "158" },
     safari: { state: "no", version: "" },
     firefox: { state: "no", version: "" },
   },

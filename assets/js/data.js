@@ -218,6 +218,76 @@ export const ISSUES = [
     title: "Web Components Can Now Be Form Controls",
     url: "https://modernwebweekly.substack.com/p/web-components-can-now-be-form-controls",
   },
+  {
+    id: "2026-12-02",
+    n: 86,
+    date: "2026-12-02",
+    title: "Why Apple Doesn't Want Web Apps To Be Installable",
+    url: "https://modernwebweekly.substack.com/p/why-apple-doesnt-want-web-apps-to",
+  },
+  {
+    id: "2025-03-10",
+    n: 48,
+    date: "2025-03-10",
+    title: "Modern Web Weekly #48",
+    url: "https://modernwebweekly.substack.com/p/modern-web-weekly-48",
+  },
+  {
+    id: "2024-12-06",
+    n: 41,
+    date: "2024-12-06",
+    title: "Modern Web Weekly #41",
+    url: "https://modernwebweekly.substack.com/p/modern-web-weekly-41",
+  },
+  {
+    id: "2024-11-28",
+    n: 40,
+    date: "2024-11-28",
+    title: "Modern Web Weekly #40",
+    url: "https://modernwebweekly.substack.com/p/modern-web-weekly-40",
+  },
+  {
+    id: "2024-11-06",
+    n: 38,
+    date: "2024-11-06",
+    title: "Modern Web Weekly #38",
+    url: "https://modernwebweekly.substack.com/p/modern-web-weekly-38",
+  },
+  {
+    id: "2024-10-08",
+    n: 35,
+    date: "2024-10-08",
+    title: "Modern Web Weekly #35",
+    url: "https://modernwebweekly.substack.com/p/modern-web-weekly-35",
+  },
+  {
+    id: "2024-07-09",
+    n: 31,
+    date: "2024-07-09",
+    title: "How To Remote-Control When Screen Recording",
+    url: "https://modernwebweekly.substack.com/p/how-to-remote-control-when-screen",
+  },
+  {
+    id: "2024-02-01",
+    n: 20,
+    date: "2024-02-01",
+    title: "How To Use The View Transition Pseudo-Element Tree",
+    url: "https://modernwebweekly.substack.com/p/how-to-use-the-view-transition-pseudo",
+  },
+  {
+    id: "2023-12-22",
+    n: 17,
+    date: "2023-12-22",
+    title: "Modern Web Weekly #17",
+    url: "https://modernwebweekly.substack.com/p/modern-web-weekly-17",
+  },
+  {
+    id: "2023-09-14",
+    n: 8,
+    date: "2023-09-14",
+    title: "Modern Web Weekly #8",
+    url: "https://modernwebweekly.substack.com/p/modern-web-weekly-8",
+  },
 ];
 
 export const FEATURES = [
@@ -1266,9 +1336,10 @@ export const FEATURES = [
   {
     id: "install-element",
     demo: "installElement",
-    issueId: "2026-02-19",
+    issueId: "2026-12-02",
+    moreIssueIds: ["2026-02-19"],
     cat: "pwa",
-    tags: ["<install>", "declarative", "proposal"],
+    tags: ["<install>", "declarative", "install"],
     support: { chrome: S("part", "proposal"), safari: S("no"), firefox: S("no") },
     docs: [
       { label: "WICG · Web Install API explainer", href: "https://github.com/WICG/web-install" },
@@ -1278,38 +1349,38 @@ export const FEATURES = [
     i18n: {
       en: {
         title: "A declarative install element",
-        tagline: "An install button you do not have to wire up.",
-        summary: "The proposed <install> element bundles the prompt and its state.",
+        tagline: "An install button the browser draws for you.",
+        summary: "Chrome 158 ships <install>: a trusted button that hands the flow to the browser.",
         body: [
-          "The Web Install API still needs JavaScript and a click. The proposed `<install>` element wraps both: add it to the page with a `src`, and the browser renders a button that installs that app — and disables itself once it is installed.",
-          "It is a proposal, so nothing is shipped yet; the demo shows the markup and the states it would have. Until then, `navigator.install()` behind your own button is the closest you get.",
+          "`<install>Install app</install>` renders a browser-owned button; the text is the fallback. The browser decides how it looks and whether it can be activated, so the page cannot disguise it or hide its label.",
+          "Use `manifest` and `manifestid` to install another app, and listen for `installresult` (`success`, `aborted`, `invalid-data`) and `validationstatuschange` (`isValid`). WebKit still opposes it, so Safari keeps only Add to Home Screen.",
         ],
       },
       da: {
         title: "Et deklarativt install-element",
-        tagline: "En installationsknap, du ikke skal koble op.",
-        summary: "Det foreslåede <install>-element samler prompt og tilstand.",
+        tagline: "En installationsknap, browseren tegner for dig.",
+        summary: "Chrome 158 har <install>: en betroet knap, der giver forløbet videre til browseren.",
         body: [
-          "Web Install API kræver stadig JavaScript og et klik. Det foreslåede `<install>`-element samler begge: sæt det på siden med en `src`, og browseren tegner en knap, der installerer appen — og deaktiverer sig selv, når den er installeret.",
-          "Det er et forslag, så intet er udgivet endnu; demoen viser markup og de tilstande, det ville have. Indtil da er `navigator.install()` bag din egen knap det nærmeste.",
+          "`<install>Install app</install>` tegner en knap, browseren ejer; teksten er fallback. Browseren bestemmer udseende og om den kan aktiveres, så siden kan ikke skjule eller forvanske den.",
+          "Brug `manifest` og `manifestid` til at installere en anden app, og lyt på `installresult` (`success`, `aborted`, `invalid-data`) og `validationstatuschange` (`isValid`). WebKit er stadig imod, så Safari har kun Add to Home Screen.",
         ],
       },
       es: {
         title: "Un elemento install declarativo",
-        tagline: "Un botón de instalación sin cablear nada.",
-        summary: "El elemento <install> propuesto incluye el prompt y su estado.",
+        tagline: "Un botón de instalación que dibuja el navegador.",
+        summary: "Chrome 158 incluye <install>: un botón de confianza que cede el flujo al navegador.",
         body: [
-          "La Web Install API necesita JavaScript y un clic. El elemento `<install>` propuesto envuelve ambos: ponlo en la página con un `src` y el navegador dibuja un botón que instala esa app, y se desactiva cuando ya está instalada.",
-          "Es una propuesta, así que aún no hay nada publicado; la demo muestra el marcado y los estados que tendría. Por ahora, `navigator.install()` tras tu propio botón es lo más cercano.",
+          "`<install>Install app</install>` dibuja un botón propiedad del navegador; el texto es el fallback. El navegador decide su aspecto y si puede activarse, así que la página no puede camuflarlo ni ocultar su etiqueta.",
+          "Con `manifest` y `manifestid` instalas otra app, y puedes escuchar `installresult` (`success`, `aborted`, `invalid-data`) y `validationstatuschange` (`isValid`). WebKit sigue oponiéndose, así que Safari solo tiene Add to Home Screen.",
         ],
       },
       ch: {
         title: "声明式安装元素",
-        tagline: "不用写逻辑的安装按钮。",
-        summary: "提案中的 <install> 元素把提示和状态包在一起。",
+        tagline: "浏览器自己画的安装按钮。",
+        summary: "Chrome 158 已支持 <install>：一个把流程交给浏览器的可信按钮。",
         body: [
-          "Web Install API 仍然需要 JavaScript 和一次点击。提案中的 `<install>` 元素把两者包起来：加上 `src` 放进页面，浏览器就画出一个安装按钮，装好后自动禁用。",
-          "它还是提案，尚未发布；演示展示标记和它将拥有的状态。在那之前，用 `navigator.install()` 配一个自己的按钮最接近。",
+          "`<install>Install app</install>` 画出浏览器拥有的按钮，文本是回退内容。外观和能否激活都由浏览器决定，页面没法伪装它或藏起标签。",
+          "用 `manifest` 和 `manifestid` 安装另一个应用，监听 `installresult`（`success`、`aborted`、`invalid-data`）和 `validationstatuschange`（`isValid`）。WebKit 仍反对，所以 Safari 只有“添加到主屏幕”。",
         ],
       },
     },
@@ -1950,9 +2021,538 @@ export const FEATURES = [
       },
     },
   },
+
+  /* ---------------------------------------------------------------------- */
+  {
+    id: "anchor-positioning",
+    demo: "anchorPositioning",
+    issueId: "2025-03-10",
+    cat: "css",
+    tags: ["position-area", "position-anchor", "tooltip"],
+    support: { chrome: S("yes", "125"), safari: S("yes", "26"), firefox: S("yes", "147") },
+    docs: [
+      { label: "MDN · CSS anchor positioning", href: "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_anchor_positioning" },
+      { label: "MDN · position-area", href: "https://developer.mozilla.org/en-US/docs/Web/CSS/position-area" },
+      { label: "MDN · position-try-fallbacks", href: "https://developer.mozilla.org/en-US/docs/Web/CSS/position-try-fallbacks" },
+    ],
+    i18n: {
+      en: {
+        title: "Anchor positioning",
+        tagline: "Glue an element to another one, in CSS.",
+        summary: "anchor-name, position-anchor and position-area place a tooltip without JavaScript.",
+        body: [
+          "`anchor-name: --buy` names an element, `position-anchor: --buy` makes another one follow it, and `position-area: top center` puts a tooltip above it. Add `position-try-fallbacks` and it flips when there is no room.",
+          "No measuring, no scroll listeners, no resize observers. Chromium shipped it first, Safari 26 and Firefox 147 followed; the demo falls back to scripted positioning where it is missing.",
+        ],
+      },
+      da: {
+        title: "Anchor positioning",
+        tagline: "Lim et element fast til et andet — i CSS.",
+        summary: "anchor-name, position-anchor og position-area placerer en tooltip uden JavaScript.",
+        body: [
+          "`anchor-name: --buy` giver et element et navn, `position-anchor: --buy` får et andet til at følge det, og `position-area: top center` lægger en tooltip over det. Tilføj `position-try-fallbacks`, og den vender, når der ikke er plads.",
+          "Ingen målinger, scroll-lyttere eller resize observers. Chromium kom først, Safari 26 og Firefox 147 følger efter; demoen falder tilbage til scriptet placering, hvor det mangler.",
+        ],
+      },
+      es: {
+        title: "Posicionamiento por ancla",
+        tagline: "Pega un elemento a otro, en CSS.",
+        summary: "anchor-name, position-anchor y position-area colocan un tooltip sin JavaScript.",
+        body: [
+          "`anchor-name: --buy` nombra un elemento, `position-anchor: --buy` hace que otro lo siga y `position-area: top center` pone un tooltip encima. Con `position-try-fallbacks` se voltea cuando no hay sitio.",
+          "Sin mediciones, ni listeners de scroll, ni resize observers. Chromium llegó primero, Safari 26 y Firefox 147 después; la demo cae a posicionamiento por script donde falta.",
+        ],
+      },
+      ch: {
+        title: "锚点定位",
+        tagline: "用 CSS 把一个元素粘在另一个元素上。",
+        summary: "anchor-name、position-anchor 和 position-area 不用 JavaScript 就能放 tooltip。",
+        body: [
+          "`anchor-name: --buy` 给元素起名，`position-anchor: --buy` 让另一个元素跟随它，`position-area: top center` 把 tooltip 放在上方。加上 `position-try-fallbacks`，空间不够时会自动翻转。",
+          "不用测量、不用滚动监听、不用 ResizeObserver。Chromium 先支持，Safari 26 和 Firefox 147 跟上；不支持的浏览器里演示会退回脚本定位。",
+        ],
+      },
+    },
+  },
+
+  /* ---------------------------------------------------------------------- */
+  {
+    id: "element-capture",
+    demo: "elementCapture",
+    issueId: "2024-12-06",
+    cat: "device",
+    tags: ["screen capture", "restrictTo", "Element Capture"],
+    support: { chrome: S("yes", "132"), safari: S("no"), firefox: S("no") },
+    docs: [
+      { label: "MDN · Element Capture", href: "https://developer.mozilla.org/en-US/docs/Web/API/Element_Capture_API" },
+      { label: "MDN · restrictTo()", href: "https://developer.mozilla.org/en-US/docs/Web/API/BrowserCaptureMediaStreamTrack/restrictTo" },
+      { label: "MDN · getDisplayMedia()", href: "https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getDisplayMedia" },
+    ],
+    i18n: {
+      en: {
+        title: "Element Capture",
+        tagline: "Share one element, not your whole screen.",
+        summary: "restrictTo() crops a screen capture to a single element.",
+        body: [
+          "`getDisplayMedia()` shares a screen or a window. Element Capture lets the page crop that stream to one HTML element: call `track.restrictTo(element)` and the receiver sees only that element.",
+          "It is built for demos, dashboards and embedded players — no window chrome, no other tabs. Chromium only, and the user still picks the surface first.",
+        ],
+      },
+      da: {
+        title: "Element Capture",
+        tagline: "Del ét element, ikke hele skærmen.",
+        summary: "restrictTo() beskærer en skærmdeling til et enkelt element.",
+        body: [
+          "`getDisplayMedia()` deler en skærm eller et vindue. Element Capture lader siden beskære streamet til ét HTML-element: kald `track.restrictTo(element)`, og modtageren ser kun det element.",
+          "Det er lavet til demoer, dashboards og indlejrede afspillere — ingen vinduesrammer, ingen andre faner. Kun Chromium, og brugeren vælger stadig fladen først.",
+        ],
+      },
+      es: {
+        title: "Element Capture",
+        tagline: "Comparte un elemento, no toda la pantalla.",
+        summary: "restrictTo() recorta una captura de pantalla a un solo elemento.",
+        body: [
+          "`getDisplayMedia()` comparte una pantalla o una ventana. Element Capture permite recortar ese stream a un elemento HTML: llama a `track.restrictTo(element)` y el receptor solo ve ese elemento.",
+          "Está pensado para demos, paneles y reproductores incrustados: sin marco de ventana ni otras pestañas. Solo Chromium, y el usuario sigue eligiendo la superficie primero.",
+        ],
+      },
+      ch: {
+        title: "元素捕获",
+        tagline: "只共享一个元素，而不是整个屏幕。",
+        summary: "restrictTo() 把屏幕捕获裁到单个元素。",
+        body: [
+          "`getDisplayMedia()` 共享屏幕或窗口。Element Capture 让页面把这条流裁到一个 HTML 元素：调用 `track.restrictTo(element)`，接收方就只看得到那个元素。",
+          "适合演示、仪表盘和嵌入式播放器——没有窗口边框，也没有其他标签页。仅 Chromium，而且用户仍需先选择共享表面。",
+        ],
+      },
+    },
+  },
+
+  /* ---------------------------------------------------------------------- */
+  {
+    id: "declarative-shadow-dom",
+    demo: "declarativeShadowDom",
+    issueId: "2024-11-06",
+    cat: "ui",
+    tags: ["shadow DOM", "SSR", "template"],
+    support: ALL,
+    docs: [
+      { label: "MDN · shadowrootmode", href: "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/template#shadowrootmode" },
+      { label: "web.dev · Declarative Shadow DOM", href: "https://web.dev/articles/declarative-shadow-dom" },
+      { label: "MDN · Using shadow DOM", href: "https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_shadow_DOM" },
+    ],
+    i18n: {
+      en: {
+        title: "Declarative Shadow DOM",
+        tagline: "A web component that is already rendered before JS.",
+        summary: "template shadowrootmode attaches a shadow root during parsing.",
+        body: [
+          "`<template shadowrootmode=\"open\">` inside a custom element gives it a shadow root while the HTML is parsed — no `attachShadow()` call, no flash of unstyled content, no JavaScript needed to show it.",
+          "That makes server rendering of web components practical: the markup arrives with styles and slots in place, and hydration only attaches behaviour. Chrome, Safari and Firefox all support it.",
+        ],
+      },
+      da: {
+        title: "Declarative Shadow DOM",
+        tagline: "Et web component, der allerede er renderet før JS.",
+        summary: "template shadowrootmode knytter en shadow root under parsing.",
+        body: [
+          "`<template shadowrootmode=\"open\">` inde i et custom element giver det en shadow root, mens HTML'en parses — intet `attachShadow()`-kald, intet flash af ustylet indhold og ingen JavaScript for at vise det.",
+          "Det gør server-rendering af web components praktisk: markupen ankommer med styles og slots på plads, og hydration knytter kun adfærd. Chrome, Safari og Firefox understøtter det.",
+        ],
+      },
+      es: {
+        title: "Declarative Shadow DOM",
+        tagline: "Un componente ya renderizado antes de JavaScript.",
+        summary: "template shadowrootmode crea un shadow root durante el parseo.",
+        body: [
+          "`<template shadowrootmode=\"open\">` dentro de un custom element le da un shadow root mientras se parsea el HTML: sin `attachShadow()`, sin flash de contenido sin estilos y sin JavaScript para mostrarlo.",
+          "Eso hace práctico el renderizado en servidor de componentes: el marcado llega con estilos y slots, y la hidratación solo añade comportamiento. Chrome, Safari y Firefox lo admiten.",
+        ],
+      },
+      ch: {
+        title: "声明式 Shadow DOM",
+        tagline: "在 JS 之前就已经渲染好的组件。",
+        summary: "template shadowrootmode 在解析时就挂上 shadow root。",
+        body: [
+          "在自定义元素里放 `<template shadowrootmode=\"open\">`，浏览器解析 HTML 时就会创建 shadow root——不用 `attachShadow()`，不会闪无样式内容，也不靠 JavaScript 才显示。",
+          "这让 Web Component 的服务端渲染变得实用：标记带着样式和 slot 一起到达，水合只负责行为。Chrome、Safari 和 Firefox 都支持。",
+        ],
+      },
+    },
+  },
+
+  /* ---------------------------------------------------------------------- */
+  {
+    id: "captured-surface-control",
+    demo: "capturedSurface",
+    issueId: "2024-07-09",
+    cat: "device",
+    tags: ["screen share", "CaptureController", "zoom"],
+    support: { chrome: S("yes", "127"), safari: S("no"), firefox: S("no") },
+    docs: [
+      { label: "MDN · CaptureController", href: "https://developer.mozilla.org/en-US/docs/Web/API/CaptureController" },
+      { label: "MDN · forwardWheel()", href: "https://developer.mozilla.org/en-US/docs/Web/API/CaptureController/forwardWheel" },
+      { label: "Chrome · Captured Surface Control", href: "https://developer.chrome.com/docs/web-platform/captured-surface-control" },
+    ],
+    i18n: {
+      en: {
+        title: "Captured Surface Control",
+        tagline: "Scroll and zoom the thing you are sharing.",
+        summary: "CaptureController lets the capturing page drive the shared surface.",
+        body: [
+          "When you share a slide deck, the people watching cannot scroll it. Captured Surface Control changes that: `CaptureController` exposes `forwardWheel()`, `increaseZoomLevel()` and friends, so the call UI can drive the shared tab.",
+          "The receiver keeps control of their own screen; only the captured surface moves. Chromium only, and it needs a real `getDisplayMedia()` session, so the demo also simulates it.",
+        ],
+      },
+      da: {
+        title: "Captured Surface Control",
+        tagline: "Scroll og zoom på det, du deler.",
+        summary: "CaptureController lader den delende side styre den delte flade.",
+        body: [
+          "Når du deler et slide deck, kan dem der kigger med, ikke scrolle i det. Captured Surface Control ændrer det: `CaptureController` giver `forwardWheel()`, `increaseZoomLevel()` og venner, så møde-UI'et kan styre den delte fane.",
+          "Modtageren beholder kontrollen over sin egen skærm; kun den delte flade flytter sig. Kun Chromium, og det kræver en rigtig `getDisplayMedia()`-session, så demoen simulerer også.",
+        ],
+      },
+      es: {
+        title: "Captured Surface Control",
+        tagline: "Desplaza y amplía lo que estás compartiendo.",
+        summary: "CaptureController permite que la página que comparte controle la superficie.",
+        body: [
+          "Cuando compartes una presentación, quien la ve no puede desplazarla. Captured Surface Control lo cambia: `CaptureController` expone `forwardWheel()`, `increaseZoomLevel()` y compañía, así la interfaz de la llamada mueve la pestaña compartida.",
+          "El receptor mantiene el control de su pantalla; solo se mueve la superficie capturada. Solo Chromium, y necesita una sesión real de `getDisplayMedia()`, así que la demo también simula.",
+        ],
+      },
+      ch: {
+        title: "捕获表面控制",
+        tagline: "滚动和缩放你正在共享的内容。",
+        summary: "CaptureController 让共享方控制被捕获的表面。",
+        body: [
+          "共享幻灯片时，观看者没法滚动它。Captured Surface Control 改变这一点：`CaptureController` 提供 `forwardWheel()`、`increaseZoomLevel()` 等，通话界面就能驱动被共享的标签页。",
+          "接收方仍然掌控自己的屏幕，动的只有被捕获的表面。仅 Chromium，而且需要真实的 `getDisplayMedia()` 会话，所以演示也提供模拟。",
+        ],
+      },
+    },
+  },
+
+  /* ---------------------------------------------------------------------- */
+  {
+    id: "view-transition-pseudo",
+    demo: "viewTransitionPseudo",
+    issueId: "2024-02-01",
+    cat: "css",
+    tags: ["view transitions", "pseudo-elements", "auto"],
+    support: { chrome: S("yes", "111"), safari: S("yes", "18"), firefox: S("no") },
+    docs: [
+      { label: "MDN · View transition pseudo-elements", href: "https://developer.mozilla.org/en-US/docs/Web/CSS/::view-transition" },
+      { label: "MDN · view-transition-name", href: "https://developer.mozilla.org/en-US/docs/Web/CSS/view-transition-name" },
+      { label: "Chrome · View Transitions", href: "https://developer.chrome.com/docs/web-platform/view-transitions" },
+    ],
+    i18n: {
+      en: {
+        title: "The view transition pseudo tree",
+        tagline: "Style the old, the new and the group between them.",
+        summary: "::view-transition-group, -old and -new are what you actually animate.",
+        body: [
+          "A view transition builds a pseudo-element tree: `::view-transition` wraps a `group` per named element, and each group holds an `old` and a `new` image. Styling those pseudo-elements is how you change the animation.",
+          "With `view-transition-name: auto`, list items get a name from their position, so a reorder animates without any JavaScript bookkeeping. The demo reshuffles the list and shows the tree that appears.",
+        ],
+      },
+      da: {
+        title: "View transition-pseudo-træet",
+        tagline: "Style det gamle, det nye og gruppen imellem.",
+        summary: "::view-transition-group, -old og -new er det, du reelt animerer.",
+        body: [
+          "En view transition bygger et pseudo-element-træ: `::view-transition` omslutter en `group` pr. navngivet element, og hver gruppe holder et `old` og et `new` billede. Det er dem, du styler for at ændre animationen.",
+          "Med `view-transition-name: auto` får listeelementer et navn ud fra deres position, så en omrokering animerer uden JavaScript-bogholderi. Demoen blander listen og viser træet.",
+        ],
+      },
+      es: {
+        title: "El árbol de pseudo-elementos",
+        tagline: "Estiliza el viejo, el nuevo y el grupo entre ellos.",
+        summary: "::view-transition-group, -old y -new son lo que realmente animas.",
+        body: [
+          "Una view transition construye un árbol de pseudo-elementos: `::view-transition` envuelve un `group` por elemento con nombre, y cada grupo contiene una imagen `old` y otra `new`. Estilizar esos pseudo-elementos es lo que cambia la animación.",
+          "Con `view-transition-name: auto`, los elementos de una lista toman su nombre de la posición, así una reordenación anima sin contabilidad en JavaScript. La demo mezcla la lista y muestra el árbol.",
+        ],
+      },
+      ch: {
+        title: "视图过渡的伪元素树",
+        tagline: "给旧状态、新状态和它们之间的组写样式。",
+        summary: "::view-transition-group、-old 和 -new 才是真正动画的东西。",
+        body: [
+          "一次视图过渡会建一棵伪元素树：`::view-transition` 包住每个命名元素的 `group`，每个组里有一张 `old` 和一张 `new` 快照。改动画就是给这些伪元素写样式。",
+          "用 `view-transition-name: auto`，列表项按位置自动命名，重排不用任何 JavaScript 记账。演示会打乱列表，并展示出现的树。",
+        ],
+      },
+    },
+  },
+  /* ---------------------------------------------------------------------- */
+  {
+    id: "scroll-driven-animations",
+    demo: "scrollDriven",
+    issueId: "2023-12-22",
+    cat: "css",
+    tags: ["animation-timeline", "scroll()", "view()"],
+    support: { chrome: S("yes", "115"), safari: S("part", "26"), firefox: S("no") },
+    docs: [
+      { label: "MDN · animation-timeline", href: "https://developer.mozilla.org/en-US/docs/Web/CSS/animation-timeline" },
+      { label: "MDN · scroll()", href: "https://developer.mozilla.org/en-US/docs/Web/CSS/scroll" },
+      { label: "MDN · view()", href: "https://developer.mozilla.org/en-US/docs/Web/CSS/view" },
+    ],
+    i18n: {
+      en: {
+        title: "Scroll-driven animations",
+        tagline: "Progress tied to the scrollbar, without a scroll listener.",
+        summary: "animation-timeline: scroll() and view() drive keyframes from scroll position.",
+        body: [
+          "`animation-timeline: scroll()` ties a keyframe animation to a scroller's progress, and `view()` ties it to an element crossing the viewport. The browser runs it off the main thread, so it stays smooth.",
+          "Progress bars, reveals and parallax become declarative. Chromium shipped it first, Safari 26 supports scroll timelines, and the demo falls back to a scroll listener when needed.",
+        ],
+      },
+      da: {
+        title: "Scroll-drevne animationer",
+        tagline: "Fremdrift bundet til scrollbaren, uden en scroll-lytter.",
+        summary: "animation-timeline: scroll() og view() driver keyframes fra scrollpositionen.",
+        body: [
+          "`animation-timeline: scroll()` binder en keyframe-animation til en scrollers fremdrift, og `view()` binder den til et element, der krydser viewporten. Browseren kører den uden om main thread, så den bliver glat.",
+          "Fremdriftsbjælker, reveals og parallax bliver deklarative. Chromium kom først, Safari 26 understøtter scroll-timelines, og demoen falder tilbage til en scroll-lytter.",
+        ],
+      },
+      es: {
+        title: "Animaciones ligadas al scroll",
+        tagline: "Progreso atado a la barra, sin listener de scroll.",
+        summary: "animation-timeline: scroll() y view() mueven keyframes según el scroll.",
+        body: [
+          "`animation-timeline: scroll()` ata una animación al progreso de un scroller, y `view()` a un elemento que cruza el viewport. El navegador la ejecuta fuera del hilo principal, así que se mantiene fluida.",
+          "Barras de progreso, reveals y parallax se vuelven declarativos. Chromium llegó primero, Safari 26 admite scroll timelines, y la demo cae a un listener de scroll cuando hace falta.",
+        ],
+      },
+      ch: {
+        title: "滚动驱动动画",
+        tagline: "进度绑定到滚动条，不用滚动监听。",
+        summary: "animation-timeline: scroll() 和 view() 用滚动位置驱动关键帧。",
+        body: [
+          "`animation-timeline: scroll()` 把关键帧动画绑到滚动容器的进度，`view()` 则绑到元素穿过视口的过程。浏览器在主线程之外运行它，所以很顺滑。",
+          "进度条、渐显和视差都变成声明式的。Chromium 先支持，Safari 26 支持滚动时间线，演示在不支持时会退回滚动监听。",
+        ],
+      },
+    },
+  },
+
+  /* ---------------------------------------------------------------------- */
+  {
+    id: "speculation-rules",
+    demo: "speculationRules",
+    issueId: "2025-04-18",
+    cat: "perf",
+    tags: ["prerender", "prefetch", "JSON"],
+    support: { chrome: S("yes", "109"), safari: S("no"), firefox: S("no") },
+    docs: [
+      { label: "MDN · Speculation Rules API", href: "https://developer.mozilla.org/en-US/docs/Web/API/Speculation_Rules_API" },
+      { label: "web.dev · Prerender pages", href: "https://web.dev/articles/prerender-pages" },
+      { label: "Chrome · Speculation Rules", href: "https://developer.chrome.com/docs/web-platform/prerender-pages" },
+    ],
+    i18n: {
+      en: {
+        title: "Speculation Rules",
+        tagline: "Prefetch and prerender the page the user is about to open.",
+        summary: "A JSON script tells the browser which links to prepare.",
+        body: [
+          "`<script type=\"speculationrules\">` takes JSON with `prefetch` and `prerender` rules. The browser prepares matching links in the background, so the next navigation can be instant.",
+          "`eagerness` controls the trade-off: `conservative` waits for a hover, `moderate` for a pointer down, `eager` starts immediately. Chromium supports it; Safari and Firefox are still discussing.",
+        ],
+      },
+      da: {
+        title: "Speculation Rules",
+        tagline: "Forudhent og prærender den side, brugeren er på vej til.",
+        summary: "Et JSON-script fortæller browseren, hvilke links der skal forberedes.",
+        body: [
+          "`<script type=\"speculationrules\">` tager JSON med `prefetch`- og `prerender`-regler. Browseren forbereder matchende links i baggrunden, så næste navigation kan være øjeblikkelig.",
+          "`eagerness` styrer afvejningen: `conservative` venter på et hover, `moderate` på et klik, `eager` starter med det samme. Chromium understøtter det; Safari og Firefox drøfter det stadig.",
+        ],
+      },
+      es: {
+        title: "Speculation Rules",
+        tagline: "Prefetch y prerender la página que el usuario abrirá.",
+        summary: "Un script JSON dice al navegador qué enlaces preparar.",
+        body: [
+          "`<script type=\"speculationrules\">` recibe JSON con reglas `prefetch` y `prerender`. El navegador prepara los enlaces que coinciden en segundo plano, así la siguiente navegación puede ser instantánea.",
+          "`eagerness` controla el equilibrio: `conservative` espera un hover, `moderate` a un pointer down, `eager` empieza ya. Chromium lo admite; Safari y Firefox siguen discutiéndolo.",
+        ],
+      },
+      ch: {
+        title: "推测规则",
+        tagline: "预取并预渲染用户即将打开的页面。",
+        summary: "一段 JSON 脚本告诉浏览器准备哪些链接。",
+        body: [
+          "`<script type=\"speculationrules\">` 接收带 `prefetch` 和 `prerender` 规则的 JSON。浏览器在后台准备匹配的链接，下一次导航就可以是瞬时的。",
+          "`eagerness` 控制取舍：`conservative` 等悬停，`moderate` 等按下，`eager` 立刻开始。Chromium 支持；Safari 和 Firefox 还在讨论。",
+        ],
+      },
+    },
+  },
+
+  /* ---------------------------------------------------------------------- */
+  {
+    id: "web-share",
+    demo: "webShare",
+    issueId: "2024-10-08",
+    cat: "device",
+    tags: ["navigator.share", "share sheet", "files"],
+    support: { chrome: S("part"), safari: S("yes", "12.1"), firefox: S("part") },
+    docs: [
+      { label: "MDN · Navigator.share()", href: "https://developer.mozilla.org/en-US/docs/Web/API/Navigator/share" },
+      { label: "MDN · Navigator.canShare()", href: "https://developer.mozilla.org/en-US/docs/Web/API/Navigator/canShare" },
+      { label: "web.dev · Web Share API", href: "https://web.dev/articles/web-share" },
+    ],
+    i18n: {
+      en: {
+        title: "Web Share",
+        tagline: "The native share sheet, from a web page.",
+        summary: "navigator.share() hands a title, text, URL or files to the OS.",
+        body: [
+          "`navigator.share({ title, text, url })` opens the platform share sheet. `canShare()` tells you whether a payload is allowed — files in particular need a feature check before you build the UI.",
+          "It must run from a user gesture and can reject when the user cancels. Desktop Chrome and Safari support it; Firefox exposes it only on some platforms.",
+        ],
+      },
+      da: {
+        title: "Web Share",
+        tagline: "Den native delingsmenu, fra en webside.",
+        summary: "navigator.share() giver titel, tekst, URL eller filer til styresystemet.",
+        body: [
+          "`navigator.share({ title, text, url })` åbner platformens delingsmenu. `canShare()` fortæller, om en payload er tilladt — især filer kræver et feature-tjek, før du bygger UI'et.",
+          "Det skal kaldes fra et brugerklik og kan afvises, hvis brugeren fortryder. Desktop-Chrome og Safari understøtter det; Firefox kun på nogle platforme.",
+        ],
+      },
+      es: {
+        title: "Web Share",
+        tagline: "La hoja de compartir del sistema, desde una web.",
+        summary: "navigator.share() entrega título, texto, URL o archivos al sistema.",
+        body: [
+          "`navigator.share({ title, text, url })` abre la hoja de compartir de la plataforma. `canShare()` dice si un payload está permitido; los archivos, en particular, necesitan comprobación antes de montar la UI.",
+          "Debe ejecutarse desde un gesto y puede rechazarse si el usuario cancela. Chrome de escritorio y Safari lo admiten; Firefox solo en algunas plataformas.",
+        ],
+      },
+      ch: {
+        title: "Web Share",
+        tagline: "网页里调起系统分享面板。",
+        summary: "navigator.share() 把标题、文本、URL 或文件交给系统。",
+        body: [
+          "`navigator.share({ title, text, url })` 打开平台的分享面板。`canShare()` 告诉你某种负载是否允许——尤其是文件，做界面之前要先检测。",
+          "必须由用户手势触发，用户取消时会 reject。桌面 Chrome 和 Safari 支持；Firefox 只在部分平台提供。",
+        ],
+      },
+    },
+  },
+
+  /* ---------------------------------------------------------------------- */
+  {
+    id: "contact-picker",
+    demo: "contactPicker",
+    issueId: "2024-11-28",
+    cat: "device",
+    tags: ["contacts", "picker", "Android"],
+    support: { chrome: S("yes", "80"), safari: S("no"), firefox: S("no") },
+    docs: [
+      { label: "MDN · Contact Picker API", href: "https://developer.mozilla.org/en-US/docs/Web/API/Contact_Picker_API" },
+      { label: "MDN · ContactsManager", href: "https://developer.mozilla.org/en-US/docs/Web/API/ContactsManager" },
+      { label: "web.dev · Contact Picker", href: "https://web.dev/articles/contact-picker" },
+    ],
+    i18n: {
+      en: {
+        title: "Contact Picker",
+        tagline: "Let the user pick a contact, not hand over the address book.",
+        summary: "navigator.contacts.select() returns only the fields the user chose.",
+        body: [
+          "`navigator.contacts.select(['name', 'tel'], { multiple: true })` opens the system picker and returns just the selected contacts, with only the requested fields populated.",
+          "There is no permission prompt and no access to the rest of the address book. Android Chrome supports it; the demo falls back to a simulated picker elsewhere.",
+        ],
+      },
+      da: {
+        title: "Contact Picker",
+        tagline: "Lad brugeren vælge en kontakt — ikke aflevere adressebogen.",
+        summary: "navigator.contacts.select() returnerer kun de felter, brugeren valgte.",
+        body: [
+          "`navigator.contacts.select(['name', 'tel'], { multiple: true })` åbner systemets kontaktvælger og returnerer kun de valgte kontakter, med kun de ønskede felter udfyldt.",
+          "Der er ingen tilladelsesprompt, og ingen adgang til resten af adressebogen. Android-Chrome understøtter det; demoen falder tilbage til en simuleret vælger.",
+        ],
+      },
+      es: {
+        title: "Contact Picker",
+        tagline: "Que el usuario elija un contacto, no entregue la agenda.",
+        summary: "navigator.contacts.select() devuelve solo los campos elegidos.",
+        body: [
+          "`navigator.contacts.select(['name', 'tel'], { multiple: true })` abre el selector del sistema y devuelve solo los contactos elegidos, con solo los campos solicitados.",
+          "No hay prompt de permiso ni acceso al resto de la agenda. Chrome en Android lo admite; la demo cae a un selector simulado en otros sitios.",
+        ],
+      },
+      ch: {
+        title: "联系人选择器",
+        tagline: "让用户挑一个联系人，而不是交出整个通讯录。",
+        summary: "navigator.contacts.select() 只返回用户选中的字段。",
+        body: [
+          "`navigator.contacts.select(['name', 'tel'], { multiple: true })` 打开系统选择器，只返回选中的联系人，而且只有请求的字段有值。",
+          "没有权限弹窗，也拿不到通讯录的其余部分。Android Chrome 支持；其他平台演示会退回模拟选择器。",
+        ],
+      },
+    },
+  },
+
+  /* ---------------------------------------------------------------------- */
+  {
+    id: "background-sync",
+    demo: "backgroundSync",
+    issueId: "2023-09-14",
+    cat: "pwa",
+    tags: ["offline", "SyncManager", "queue"],
+    support: { chrome: S("yes", "49"), safari: S("no"), firefox: S("no") },
+    docs: [
+      { label: "MDN · SyncManager", href: "https://developer.mozilla.org/en-US/docs/Web/API/SyncManager" },
+      { label: "MDN · Background Synchronization API", href: "https://developer.mozilla.org/en-US/docs/Web/API/Background_Synchronization_API" },
+      { label: "web.dev · Background Sync", href: "https://web.dev/articles/periodic-background-sync" },
+    ],
+    i18n: {
+      en: {
+        title: "Background Sync",
+        tagline: "Finish the request after the connection comes back.",
+        summary: "sync.register() wakes the service worker when the network returns.",
+        body: [
+          "When a POST fails offline, `registration.sync.register('outbox')` tells the browser to fire a `sync` event once connectivity is back. The service worker can then replay the queued requests.",
+          "The queue lives in IndexedDB; the sync tag is only a wake-up call. Chromium supports it, Safari and Firefox do not, so keep a foreground retry as well.",
+        ],
+      },
+      da: {
+        title: "Background Sync",
+        tagline: "Færdiggør requesten, når forbindelsen er tilbage.",
+        summary: "sync.register() vækker service workeren, når netværket vender tilbage.",
+        body: [
+          "Når et POST fejler offline, fortæller `registration.sync.register('outbox')` browseren, at den skal fyre et `sync`-event, når forbindelsen er tilbage. Service workeren kan så afspille køen.",
+          "Køen ligger i IndexedDB; sync-tagget er kun et vækkeur. Chromium understøtter det, Safari og Firefox gør ikke, så behold altid et retry i forgrunden.",
+        ],
+      },
+      es: {
+        title: "Background Sync",
+        tagline: "Termina la petición cuando vuelve la conexión.",
+        summary: "sync.register() despierta al service worker cuando vuelve la red.",
+        body: [
+          "Cuando un POST falla sin conexión, `registration.sync.register('outbox')` le dice al navegador que lance un evento `sync` al volver la conectividad. El service worker puede entonces reproducir la cola.",
+          "La cola vive en IndexedDB; el tag de sync solo es un despertador. Chromium lo admite, Safari y Firefox no, así que mantén también un reintento en primer plano.",
+        ],
+      },
+      ch: {
+        title: "后台同步",
+        tagline: "网络恢复后，把请求做完。",
+        summary: "sync.register() 在网络回来时唤醒 service worker。",
+        body: [
+          "离线时 POST 失败，`registration.sync.register('outbox')` 告诉浏览器在恢复连接后触发 `sync` 事件。service worker 就能重放队列。",
+          "队列存在 IndexedDB 里，sync 标签只是闹钟。Chromium 支持，Safari 和 Firefox 不支持，所以前台重试也要保留。",
+        ],
+      },
+    },
+  },
 ];
 
-export const CATEGORIES = ["share", "css", "device", "ui", "pwa", "stream", "platform"];
+export const CATEGORIES = ["share", "css", "device", "ui", "pwa", "stream", "perf", "platform"];
 
 export const featureById = (id) => FEATURES.find((f) => f.id === id);
 export const issueById = (id) => ISSUES.find((i) => i.id === id);

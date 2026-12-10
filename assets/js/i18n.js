@@ -26,11 +26,11 @@ export const UI = {
     "theme.lightOn": "Light theme on",
     "theme.darkOn": "Dark theme on",
 
-    "hero.eyebrow": "Modern Web Weekly · 2024 → 2026",
+    "hero.eyebrow": "Modern Web Weekly · 2023 → 2026",
     "hero.titleA": "{n} features",
     "hero.titleB": "from the modern web",
     "hero.lede":
-      "Thirty issues of Modern Web Weekly, turned into something you can touch. Pick a feature, read the short version, then move the sliders and watch the browser answer.",
+      "The Modern Web Weekly archive, turned into something you can touch. Pick a feature, read the short version, then move the sliders and watch the browser answer.",
     "hero.stat1": "features",
     "hero.stat2": "languages",
     "hero.stat3": "dependencies",
@@ -52,6 +52,7 @@ export const UI = {
     "cat.ui": "UI & components",
     "cat.pwa": "PWA",
     "cat.stream": "Streaming HTML",
+    "cat.perf": "Performance",
     "cat.platform": "Platform quirks",
 
     "card.open": "Open lab",
@@ -97,10 +98,10 @@ export const UI = {
       "An OpenCode agent on OpenRouter, model deepseek/deepseek-v4.1-flash-1017 ($0.15/M in, $0.60/M out).",
     "about.c6t": "Cost & time",
     "about.c6b":
-      "≈ $0.15 in tokens and ≈ 3 hours of model time for 32 features, docs and deploy.",
+      "≈ $0.18 in tokens and ≈ 4 hours of model time for 42 features, docs and deploy.",
     "about.c7t": "Sources",
     "about.c7b":
-      "30 issues of Modern Web Weekly (2024–2026). Paywalled issues are cited by public title and teaser, plus official docs.",
+      "40 issues of Modern Web Weekly (2023–2026). Paywalled issues are cited by public title and teaser, plus official docs.",
     "about.c8t": "Accessibility",
     "about.c8b":
       "Contrast-checked text, visible focus rings, 24px minimum targets, live regions and reduced-motion support.",
@@ -140,11 +141,11 @@ export const UI = {
     "theme.lightOn": "Lyst tema slået til",
     "theme.darkOn": "Mørkt tema slået til",
 
-    "hero.eyebrow": "Modern Web Weekly · 2024 → 2026",
+    "hero.eyebrow": "Modern Web Weekly · 2023 → 2026",
     "hero.titleA": "{n} features",
     "hero.titleB": "fra det moderne web",
     "hero.lede":
-      "Tredive udgaver af Modern Web Weekly, gjort til noget du kan røre ved. Vælg en feature, læs den korte version, og flyt så på skyderne og se browseren svare.",
+      "Arkivet fra Modern Web Weekly, gjort til noget du kan røre ved. Vælg en feature, læs den korte version, og flyt så på skyderne og se browseren svare.",
     "hero.stat1": "features",
     "hero.stat2": "sprog",
     "hero.stat3": "afhængigheder",
@@ -166,6 +167,7 @@ export const UI = {
     "cat.ui": "UI & komponenter",
     "cat.pwa": "PWA",
     "cat.stream": "Streaming HTML",
+    "cat.perf": "Ydelse",
     "cat.platform": "Platformsfinter",
 
     "card.open": "Åbn lab",
@@ -211,10 +213,10 @@ export const UI = {
       "En OpenCode-agent på OpenRouter, model deepseek/deepseek-v4.1-flash-1017 (0,15 $/M ind, 0,60 $/M ud).",
     "about.c6t": "Pris og tid",
     "about.c6b":
-      "Ca. 0,15 $ i tokens og ca. 3 timers modeltid til 32 features, dokumentation og deploy.",
+      "Ca. 0,18 $ i tokens og ca. 4 timers modeltid til 42 features, dokumentation og deploy.",
     "about.c7t": "Kilder",
     "about.c7b":
-      "30 udgaver af Modern Web Weekly (2024–2026). Paywallede udgaver citeres med offentlig titel og teaser plus officiel dokumentation.",
+      "40 udgaver af Modern Web Weekly (2023–2026). Paywallede udgaver citeres med offentlig titel og teaser plus officiel dokumentation.",
     "about.c8t": "Tilgængelighed",
     "about.c8b":
       "Kontrasttjekket tekst, synlig fokusring, min. 24 px mål, live-regioner og respekt for reduced motion.",
@@ -254,11 +256,11 @@ export const UI = {
     "theme.lightOn": "Tema claro activado",
     "theme.darkOn": "Tema oscuro activado",
 
-    "hero.eyebrow": "Modern Web Weekly · 2024 → 2026",
+    "hero.eyebrow": "Modern Web Weekly · 2023 → 2026",
     "hero.titleA": "{n} funciones",
     "hero.titleB": "de la web moderna",
     "hero.lede":
-      "Treinta ediciones de Modern Web Weekly, convertidas en algo que puedes tocar. Elige una función, lee la versión corta y mueve los controles para ver cómo responde el navegador.",
+      "El archivo de Modern Web Weekly, convertido en algo que puedes tocar. Elige una función, lee la versión corta y mueve los controles para ver responder al navegador.",
     "hero.stat1": "funciones",
     "hero.stat2": "idiomas",
     "hero.stat3": "dependencias",
@@ -280,6 +282,7 @@ export const UI = {
     "cat.ui": "UI y componentes",
     "cat.pwa": "PWA",
     "cat.stream": "HTML en streaming",
+    "cat.perf": "Rendimiento",
     "cat.platform": "Rarezas de plataforma",
 
     "card.open": "Abrir laboratorio",
@@ -325,10 +328,10 @@ export const UI = {
       "Un agente de OpenCode sobre OpenRouter, modelo deepseek/deepseek-v4.1-flash-1017 (0,15 $/M entrada, 0,60 $/M salida).",
     "about.c6t": "Coste y tiempo",
     "about.c6b":
-      "≈ 0,15 $ en tokens y ≈ 3 horas de modelo para 32 funciones, documentación y despliegue.",
+      "≈ 0,18 $ en tokens y ≈ 4 horas de modelo para 42 funciones, documentación y despliegue.",
     "about.c7t": "Fuentes",
     "about.c7b":
-      "30 ediciones de Modern Web Weekly (2024–2026). Las de pago se citan por título y teaser públicos, más documentación oficial.",
+      "40 ediciones de Modern Web Weekly (2023–2026). Las de pago se citan por título y teaser públicos, más documentación oficial.",
     "about.c8t": "Accesibilidad",
     "about.c8b":
       "Texto con contraste comprobado, foco visible, objetivos de 24 px, regiones en vivo y respeto por reduced motion.",
@@ -368,11 +371,11 @@ export const UI = {
     "theme.lightOn": "已切换到浅色主题",
     "theme.darkOn": "已切换到深色主题",
 
-    "hero.eyebrow": "Modern Web Weekly · 2024 → 2026",
+    "hero.eyebrow": "Modern Web Weekly · 2023 → 2026",
     "hero.titleA": "{n} 项特性",
     "hero.titleB": "来自现代 Web",
     "hero.lede":
-      "把 Modern Web Weekly 三十期的内容做成可以上手玩的东西。选一项特性，读一段简述，然后拖动控件，看浏览器即时反应。",
+      "Modern Web Weekly 的档案，做成了可以上手玩的东西。选一项特性，读一段简述，然后拖动控件，看浏览器即时反应。",
     "hero.stat1": "特性",
     "hero.stat2": "语言",
     "hero.stat3": "依赖",
@@ -394,6 +397,7 @@ export const UI = {
     "cat.ui": "界面与组件",
     "cat.pwa": "PWA",
     "cat.stream": "流式 HTML",
+    "cat.perf": "性能",
     "cat.platform": "平台差异",
 
     "card.open": "打开实验",
@@ -437,10 +441,10 @@ export const UI = {
       "OpenCode 代理，经 OpenRouter 调用 deepseek/deepseek-v4.1-flash-1017（输入 $0.15/M，输出 $0.60/M）。",
     "about.c6t": "成本与时间",
     "about.c6b":
-      "约 $0.15 的 token 成本，约 3 小时模型时间，覆盖 32 项特性、文档和部署。",
+      "约 $0.18 的 token 成本，约 4 小时模型时间，覆盖 42 项特性、文档和部署。",
     "about.c7t": "来源",
     "about.c7b":
-      "Modern Web Weekly 的 30 期（2024–2026）。付费期只引用公开标题和摘要，并链接官方文档。",
+      "Modern Web Weekly 的 40 期（2023–2026）。付费期只引用公开标题和摘要，并链接官方文档。",
     "about.c8t": "无障碍",
     "about.c8b":
       "对比度已核对、焦点可见、最小 24px 点击区域、实时区域，并尊重 reduced motion。",
